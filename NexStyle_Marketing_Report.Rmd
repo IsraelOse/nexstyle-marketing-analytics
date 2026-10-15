@@ -1,0 +1,135 @@
+---
+title: "NexStyle Marketing Analytics Report"
+subtitle: "Customer Journey, Device Experience, Channels, SEO, SEM and Future Marketing Technologies"
+author: "Israel Obokohwo (NF1041893)"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    latex_engine: pdflatex
+    fig_caption: false
+    keep_tex: true
+    md_extensions: "-tex_math_dollars"
+geometry: margin=2.2cm
+fontsize: 11pt
+linkcolor: NavyBlue
+urlcolor: NavyBlue
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{multirow}
+  - \usepackage{float}
+  - \usepackage[dvipsnames]{xcolor}
+  - \usepackage{colortbl}
+  - \usepackage{caption}
+  - \captionsetup[table]{skip=4pt}
+  - \usepackage{fancyhdr}
+  - \pagestyle{fancy}
+  - \fancyhf{}
+  - \fancyhead[L]{\small NexStyle Marketing Analytics}
+  - \fancyhead[R]{\small Week 9 Activity}
+  - \fancyfoot[C]{\small \thepage}
+  - \renewcommand{\headrulewidth}{0.4pt}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.pos = "H", out.width = "100%")
+library(dplyr); library(knitr)
+
+PROJECT_DIR <- "C:/Users/israe/Desktop/Week 9 - Marketing Analytics"
+rds <- file.path(PROJECT_DIR, "nexstyle_results.rds")
+if (!file.exists(rds)) source(file.path(PROJECT_DIR, "NexStyle_Marketing_Analytics.R"))
+R <- readRDS(rds)
+
+has_ke <- requireNamespace("kableExtra", quietly = TRUE)
+if (has_ke) library(kableExtra)
+
+tbl <- function(df, caption, digits = 2, small = TRUE, scale = FALSE, align = NULL) {
+  k <- kable(df, format = "latex", booktabs = TRUE, digits = digits,
+             caption = caption, linesep = "", align = align,
+             format.args = list(big.mark = ","))
+  if (has_ke) {
+    opts <- c("striped", "hold_position")
+    if (scale) opts <- c(opts, "scale_down")
+    k <- kable_styling(k, latex_options = opts,
+                       font_size = if (small && !scale) 8.5 else NULL)
+  }
+  k
+}
+fig <- function(name) knitr::include_graphics(file.path(PROJECT_DIR, "figures", name))
+d  <- function(x, n = 2) formatC(x, format = "f", digits = n, big.mark = ",")
+pc <- function(x, n = 1) paste0(formatC(x, format = "f", digits = n), "%")
+mn <- function(x, n = 0) paste0("$", formatC(x, format = "f", digits = n, big.mark = ","))
+pv <- function(x) ifelse(x < 0.001, "p < 0.001", paste0("p = ", formatC(x, format = "f", digits = 3)))
+
+fr <- R$funnel_rates; ft <- R$funnel_tbl; ch <- R$channel_perf
+st <- R$sem_totals;   tr <- R$trap;      dt <- R$device_tests
+des <- R$des; mob <- R$mob
+em <- ch %>% filter(Channel == "Email");   so <- ch %>% filter(Channel == "Social")
+og <- ch %>% filter(Channel == "Organic"); ps <- ch %>% filter(Channel == "Paid Search")
+dr <- ch %>% filter(Channel == "Direct")
+orx <- function(term) R$adj_effects$Odds_Ratio[R$adj_effects$Term == term]
+orp <- function(term) R$adj_effects$P_Value[R$adj_effects$Term == term]
+seo_star <- R$seo_star; seo_weak <- R$seo_weak
+near_break <- R$seo_upside %>% filter(Position <= 8) %>% arrange(desc(Revenue)) %>% slice(1)
+low_prio <- R$seo_upside %>% arrange(Expected_Upside) %>% slice(1:2)
+loss_camps <- R$sem %>% filter(!Profitable)
+```
+
+\newpage
+
+# Executive summary
+
+NexStyle converts `r pc(fr$Overall_Conversion_Rate)` of website sessions into a purchase. The business does not have a demand problem. It has three problems that the aggregate numbers hide, and this report is organised around them.
+
+**The largest recoverable loss in the dataset is a mobile checkout failure, not a product page failure.** The aggregate funnel points at the product page, where `r ft$Customers_Lost[3]` of `r ft$Customers[2]` browsers leave without adding to cart. That is true and it matters. But splitting the funnel by device shows that desktop and mobile are statistically indistinguishable up to the cart, and then diverge sharply. Mobile carries `r pc(mob$Traffic_Share)` of traffic and converts `r pc(mob$Conversion_Rate)` against desktop's `r pc(des$Conversion_Rate)`. Its cart-to-checkout rate is `r pc(mob$Checkout_Rate)` against `r pc(des$Checkout_Rate)` (`r pv(dt$P_Value[3])`) and its checkout-to-purchase rate is `r pc(mob$Purchase_Rate)` against `r pc(des$Purchase_Rate)` (`r pv(dt$P_Value[4])`). Bringing mobile's lower funnel to desktop standard is worth roughly `r mn(R$mobile_gain_rev)` per 500 sessions, a `r pc(R$mobile_gap$Value[6])` increase on observed revenue, and about `r d(R$mobile_gain_rev / R$stage_uplift$Extra_Revenue[1], 1)` times more than the best available product-page improvement. It requires no media spending at all.
+
+**Retention is the strongest predictor of purchase in the data, and it survives statistical adjustment.** Returning visitors convert at `r pc(R$ret$Conversion_Rate)` against `r pc(R$new$Conversion_Rate)` for new visitors, a gap of `r d(R$ret$Conversion_Rate - R$new$Conversion_Rate, 1)` percentage points (95% CI `r d(R$ct_test$conf.int[1]*100, 1)` to `r d(R$ct_test$conf.int[2]*100, 1)`, `r pv(R$ct_test$p.value)`). Holding channel and device constant, their odds of purchasing are `r d(orx("Customer type: Returning"))` times higher. They are `r pc(R$ret$Customer_Share)` of sessions and `r pc(R$ret$Revenue_Share)` of revenue.
+
+**Paid search is not simply "well and badly performing campaigns". Two campaigns are losing money.** Return on ad spend is a revenue ratio and says nothing about profit until gross margin is applied. At an assumed `r pc(R$gross_margin*100, 0)` gross margin, break-even sits at `r d(R$break_even_roas)`x, and `r nrow(loss_camps)` campaigns fall below it. They hold `r pc(sum(loss_camps$Cost)/st$Cost)` of the budget and destroy `r mn(abs(sum(loss_camps$Contribution)))` of contribution. `r tr$Campaign` alone ranks `r tr$CTR_Rank` of `r nrow(R$sem)` on click-through rate and last on return.
+
+Two further findings shape the recommendations. On channels, only Email's advantage survives adjustment for its visitor mix (odds ratio `r d(orx("Channel: Email"))`, `r pv(orp("Channel: Email"))`); Organic's headline strength is largely a function of the returning visitors it happens to attract. On organic search, `r nrow(R$seo_opportunities)` of `r nrow(R$seo)` keywords rank beyond position 5 while holding `r pc(sum(R$seo_opportunities$Impressions)/sum(R$seo$Impressions)*100)` of impressions, and NexStyle's own fitted click curve is steep enough that ranking gains translate almost proportionally into traffic.
+
+The priority order is therefore: audit the mobile checkout, fix the product page for all devices, build retention, cut the two loss-making campaigns and redeploy, then work the ranking gap in organic search.
+
+\newpage
+
+# Data, method and limits of inference
+
+## The three datasets
+
+All analysis was carried out in R using `dplyr`. No cleaning was required: the funnel flags are strictly nested and no values are missing.
+
+```{r}
+tbl(R$data_quality, "Data quality checks carried out before analysis", digits = 0,
+    align = c("l", "r"))
+```
+
+## The three files are not on a common basis
+
+This constrains what can legitimately be compared, so it is established first.
+
+```{r}
+tbl(R$scale_check %>%
+      select(Dataset, Unit, Rows, Conversions, `Revenue ($)` = Revenue),
+    "The three files describe overlapping activity at very different scales",
+    digits = 0, small = FALSE, align = c("l", "l", "r", "r", "r"))
+```
+
+The SEM file records about `r round(R$paid_ratio)` times the paid-search revenue that appears in the journey file, and the SEO file about `r round(R$organic_ratio)` times the organic revenue. The journey data is a sample of sessions; the SEO and SEM files are full-period platform exports. Dollar figures from different files are therefore never added together or compared in this report. Rates and within-file comparisons remain valid, and every conclusion is drawn that way. Where opportunities are ranked against each other in Part 9, only journey-file figures are used.
+
+## A note on the headline conversion rate
+
+At `r pc(fr$Overall_Conversion_Rate)`, this dataset sits far above the 2 to 4% typical of live fashion ecommerce. The most likely explanation is that a row represents an engaged, deduplicated visitor rather than a raw session. Rates in this report should therefore be read relative to each other within the dataset, not against industry benchmarks.
+
+## Statistical conventions
+
+Three conventions apply throughout, and they change some of the conclusions a purely descriptive reading would reach.
+
+- **Every proportion carries a confidence interval.** With 500 sessions split five ways, the smallest channel cells hold 70 observations. Point estimates at that size are not precise enough to rank without qualification, and the report says so where the intervals overlap.
+- **Differences are tested before they are described as differences.** Two-proportion tests are used for hand-off comparisons and a chi-squared test for the channel effect overall.
+- **Channel effects are reported both raw and adjusted.** A raw channel rate confounds the channel with the audience it brings. A logistic regression adjusting for customer type and device separates the two. Engagement measures such as pages viewed and session minutes are deliberately excluded from that model: they sit on the causal path between the channel and the purchase, so controlling for them would absorb the very effects being estimated.

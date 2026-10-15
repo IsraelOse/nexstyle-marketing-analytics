@@ -1,0 +1,501 @@
+Customer_ID,Channel,Device,Customer_Type,Pages_Viewed,Session_Minutes,Product_View,Add_to_Cart,Checkout,Purchase,Revenue,Satisfaction
+1001,Organic,Mobile,New,3,5.9,1,0,0,0,0.0,4
+1002,Organic,Desktop,New,1,1.8,0,0,0,0,0.0,3
+1003,Organic,Mobile,New,8,7.1,1,1,0,0,0.0,4
+1004,Organic,Desktop,New,3,5.3,1,0,0,0,0.0,3
+1005,Organic,Mobile,New,4,2.8,1,0,0,0,0.0,4
+1006,Organic,Mobile,New,3,2.9,1,0,0,0,0.0,2
+1007,Organic,Desktop,New,6,5.6,1,1,0,0,0.0,4
+1008,Organic,Desktop,New,5,3.1,1,0,0,0,0.0,4
+1009,Organic,Mobile,New,3,2.5,0,0,0,0,0.0,2
+1010,Organic,Tablet,New,4,1.3,0,0,0,0,0.0,3
+1011,Organic,Mobile,Returning,6,5.8,1,1,0,0,0.0,4
+1012,Organic,Mobile,Returning,10,11.1,1,1,1,1,92.34,5
+1013,Organic,Mobile,Returning,7,8.8,1,1,1,0,0.0,4
+1014,Organic,Mobile,New,2,1.4,0,0,0,0,0.0,2
+1015,Organic,Desktop,New,4,4.8,1,0,0,0,0.0,3
+1016,Organic,Mobile,Returning,7,9.0,1,1,1,0,0.0,4
+1017,Organic,Desktop,New,4,3.3,1,0,0,0,0.0,3
+1018,Organic,Mobile,New,2,1.4,0,0,0,0,0.0,2
+1019,Organic,Mobile,New,3,4.5,1,0,0,0,0.0,3
+1020,Organic,Tablet,Returning,8,11.3,1,1,1,1,120.92,4
+1021,Organic,Mobile,Returning,2,0.5,0,0,0,0,0.0,4
+1022,Organic,Desktop,New,5,6.6,1,1,0,0,0.0,4
+1023,Organic,Mobile,Returning,10,9.1,1,1,1,1,143.04,5
+1024,Organic,Desktop,New,4,4.2,1,0,0,0,0.0,4
+1025,Organic,Mobile,New,2,1.2,0,0,0,0,0.0,2
+1026,Organic,Desktop,Returning,7,9.3,1,1,1,0,0.0,5
+1027,Organic,Tablet,New,7,7.6,1,1,0,0,0.0,3
+1028,Organic,Mobile,Returning,9,9.9,1,1,1,0,0.0,4
+1029,Organic,Desktop,Returning,10,11.5,1,1,1,1,123.55,4
+1030,Organic,Mobile,New,7,4.5,1,0,0,0,0.0,3
+1031,Organic,Mobile,Returning,6,9.2,1,1,1,0,0.0,5
+1032,Organic,Desktop,Returning,11,10.9,1,1,1,1,137.44,5
+1033,Organic,Mobile,New,4,5.6,1,0,0,0,0.0,4
+1034,Organic,Desktop,Returning,11,10.8,1,1,1,1,139.19,5
+1035,Organic,Mobile,New,7,7.2,1,1,0,0,0.0,4
+1036,Organic,Mobile,New,8,12.5,1,1,1,1,41.93,5
+1037,Organic,Desktop,Returning,9,11.0,1,1,1,1,175.9,4
+1038,Organic,Mobile,New,4,2.9,1,0,0,0,0.0,3
+1039,Organic,Mobile,New,5,3.9,1,0,0,0,0.0,2
+1040,Organic,Mobile,New,6,4.6,1,0,0,0,0.0,4
+1041,Organic,Mobile,New,10,10.2,1,1,1,1,62.39,4
+1042,Organic,Tablet,Returning,10,9.4,1,1,1,1,175.32,5
+1043,Organic,Mobile,New,6,5.1,1,1,0,0,0.0,3
+1044,Organic,Desktop,Returning,4,4.2,1,0,0,0,0.0,3
+1045,Organic,Desktop,Returning,8,8.5,1,1,1,1,161.02,4
+1046,Organic,Desktop,New,2,1.6,0,0,0,0,0.0,3
+1047,Organic,Mobile,Returning,6,7.4,1,1,0,0,0.0,5
+1048,Organic,Mobile,New,4,2.6,0,0,0,0,0.0,3
+1049,Organic,Mobile,New,2,4.0,1,0,0,0,0.0,3
+1050,Organic,Mobile,New,2,4.0,0,0,0,0,0.0,3
+1051,Organic,Desktop,Returning,7,12.4,1,1,1,1,117.13,3
+1052,Organic,Mobile,New,3,3.5,1,0,0,0,0.0,4
+1053,Organic,Desktop,New,6,6.8,1,1,0,0,0.0,4
+1054,Organic,Mobile,New,9,7.7,1,1,1,0,0.0,4
+1055,Organic,Mobile,New,4,4.1,1,0,0,0,0.0,4
+1056,Organic,Desktop,Returning,11,10.8,1,1,1,1,125.2,4
+1057,Organic,Mobile,New,5,5.0,1,0,0,0,0.0,3
+1058,Organic,Mobile,New,4,5.8,1,1,0,0,0.0,4
+1059,Organic,Mobile,Returning,5,9.3,1,1,1,0,0.0,5
+1060,Organic,Mobile,New,1,1.6,0,0,0,0,0.0,3
+1061,Organic,Desktop,Returning,10,10.5,1,1,1,1,140.66,5
+1062,Organic,Mobile,Returning,10,11.1,1,1,1,1,152.39,5
+1063,Organic,Mobile,New,8,11.0,1,1,1,1,112.77,4
+1064,Organic,Desktop,New,5,1.8,1,0,0,0,0.0,3
+1065,Organic,Mobile,New,2,1.9,0,0,0,0,0.0,4
+1066,Organic,Mobile,New,4,4.9,1,1,0,0,0.0,3
+1067,Organic,Mobile,Returning,11,11.5,1,1,1,1,130.24,4
+1068,Organic,Desktop,Returning,4,5.6,1,0,0,0,0.0,5
+1069,Organic,Desktop,New,2,1.9,0,0,0,0,0.0,3
+1070,Organic,Mobile,Returning,8,6.9,1,1,1,0,0.0,4
+1071,Organic,Mobile,Returning,8,9.7,1,1,1,0,0.0,4
+1072,Organic,Mobile,New,2,3.2,1,0,0,0,0.0,4
+1073,Organic,Mobile,New,8,9.2,1,1,1,1,116.6,5
+1074,Organic,Mobile,New,10,11.6,1,1,1,1,85.26,5
+1075,Organic,Mobile,Returning,9,10.9,1,1,1,1,110.98,5
+1076,Organic,Mobile,New,7,7.7,1,1,0,0,0.0,4
+1077,Organic,Mobile,New,7,9.1,1,1,1,0,0.0,5
+1078,Organic,Mobile,Returning,5,4.3,1,1,0,0,0.0,4
+1079,Organic,Mobile,Returning,2,1.9,0,0,0,0,0.0,3
+1080,Organic,Mobile,Returning,3,1.4,1,0,0,0,0.0,4
+1081,Organic,Mobile,New,4,3.8,1,0,0,0,0.0,4
+1082,Organic,Mobile,New,4,3.3,1,0,0,0,0.0,3
+1083,Organic,Desktop,New,6,7.1,1,1,0,0,0.0,3
+1084,Organic,Mobile,New,2,1.5,0,0,0,0,0.0,3
+1085,Organic,Mobile,New,7,6.5,1,1,0,0,0.0,4
+1086,Organic,Desktop,Returning,5,11.1,1,1,1,1,157.24,5
+1087,Organic,Mobile,Returning,7,8.0,1,1,1,0,0.0,5
+1088,Organic,Mobile,New,8,11.8,1,1,1,1,135.11,4
+1089,Organic,Mobile,New,6,5.9,1,1,0,0,0.0,3
+1090,Organic,Mobile,Returning,10,11.1,1,1,1,1,78.48,4
+1091,Organic,Mobile,New,6,7.3,1,1,0,0,0.0,4
+1092,Organic,Desktop,Returning,10,10.0,1,1,1,1,143.67,5
+1093,Organic,Mobile,Returning,9,11.4,1,1,1,1,85.72,5
+1094,Organic,Desktop,New,3,4.3,1,0,0,0,0.0,2
+1095,Organic,Mobile,New,1,2.8,0,0,0,0,0.0,3
+1096,Organic,Desktop,Returning,8,10.2,1,1,1,1,149.21,5
+1097,Organic,Mobile,New,4,3.7,1,0,0,0,0.0,2
+1098,Organic,Mobile,Returning,9,13.0,1,1,1,1,136.49,4
+1099,Organic,Mobile,Returning,9,9.5,1,1,1,1,180.08,5
+1100,Organic,Desktop,New,6,4.0,1,0,0,0,0.0,4
+1101,Organic,Desktop,Returning,9,11.8,1,1,1,1,147.25,4
+1102,Organic,Mobile,New,2,3.6,0,0,0,0,0.0,3
+1103,Organic,Desktop,New,2,4.7,1,0,0,0,0.0,2
+1104,Organic,Desktop,New,9,10.5,1,1,1,1,126.16,5
+1105,Organic,Mobile,Returning,5,5.9,1,1,0,0,0.0,4
+1106,Organic,Mobile,New,11,10.5,1,1,1,0,0.0,3
+1107,Organic,Mobile,Returning,8,11.3,1,1,1,1,109.57,5
+1108,Organic,Tablet,New,4,3.8,1,0,0,0,0.0,3
+1109,Organic,Desktop,New,4,3.8,1,0,0,0,0.0,4
+1110,Organic,Mobile,New,2,1.1,0,0,0,0,0.0,3
+1111,Organic,Mobile,New,8,10.4,1,1,1,1,90.68,5
+1112,Organic,Mobile,New,4,7.1,1,1,0,0,0.0,5
+1113,Organic,Tablet,Returning,8,10.5,1,1,1,1,154.9,5
+1114,Organic,Mobile,New,3,4.6,1,0,0,0,0.0,4
+1115,Organic,Mobile,Returning,5,4.9,1,1,0,0,0.0,4
+1116,Organic,Mobile,New,6,6.9,1,1,0,0,0.0,3
+1117,Organic,Desktop,Returning,9,11.7,1,1,1,1,108.75,5
+1118,Organic,Desktop,New,7,11.0,1,1,1,1,93.84,4
+1119,Organic,Mobile,New,5,5.5,1,0,0,0,0.0,3
+1120,Organic,Desktop,Returning,11,9.9,1,1,1,1,142.26,5
+1121,Organic,Desktop,New,10,10.3,1,1,1,1,85.55,5
+1122,Organic,Tablet,New,4,4.0,1,0,0,0,0.0,3
+1123,Organic,Tablet,New,4,5.6,1,0,0,0,0.0,3
+1124,Organic,Mobile,Returning,3,3.7,1,0,0,0,0.0,4
+1125,Organic,Mobile,New,5,5.4,1,0,0,0,0.0,3
+1126,Organic,Mobile,New,3,2.9,1,0,0,0,0.0,4
+1127,Organic,Desktop,Returning,5,7.0,1,1,0,0,0.0,4
+1128,Organic,Mobile,Returning,1,1.7,0,0,0,0,0.0,2
+1129,Organic,Mobile,Returning,3,1.9,0,0,0,0,0.0,3
+1130,Organic,Mobile,Returning,8,9.0,1,1,1,1,136.27,5
+1131,Paid Search,Desktop,New,4,4.3,1,0,0,0,0.0,3
+1132,Paid Search,Mobile,New,6,4.8,1,1,0,0,0.0,4
+1133,Paid Search,Mobile,Returning,9,11.0,1,1,1,1,90.29,5
+1134,Paid Search,Mobile,New,3,3.1,1,0,0,0,0.0,3
+1135,Paid Search,Mobile,Returning,6,8.4,1,1,1,0,0.0,5
+1136,Paid Search,Mobile,Returning,3,3.8,1,0,0,0,0.0,5
+1137,Paid Search,Mobile,New,2,2.5,0,0,0,0,0.0,3
+1138,Paid Search,Mobile,New,5,5.6,1,0,0,0,0.0,3
+1139,Paid Search,Mobile,New,7,7.5,1,1,0,0,0.0,4
+1140,Paid Search,Tablet,Returning,2,3.7,1,0,0,0,0.0,4
+1141,Paid Search,Mobile,New,1,0.5,0,0,0,0,0.0,2
+1142,Paid Search,Mobile,Returning,7,7.3,1,1,0,0,0.0,4
+1143,Paid Search,Mobile,Returning,7,9.3,1,1,1,1,99.74,5
+1144,Paid Search,Desktop,New,5,3.5,1,0,0,0,0.0,3
+1145,Paid Search,Desktop,Returning,10,10.6,1,1,1,1,150.79,5
+1146,Paid Search,Desktop,Returning,1,2.2,0,0,0,0,0.0,3
+1147,Paid Search,Mobile,New,5,7.3,1,1,0,0,0.0,3
+1148,Paid Search,Tablet,Returning,3,0.5,0,0,0,0,0.0,3
+1149,Paid Search,Desktop,Returning,5,3.4,1,0,0,0,0.0,3
+1150,Paid Search,Desktop,New,7,7.4,1,1,0,0,0.0,4
+1151,Paid Search,Desktop,Returning,4,5.0,1,0,0,0,0.0,4
+1152,Paid Search,Mobile,New,9,8.8,1,1,1,1,94.34,4
+1153,Paid Search,Desktop,Returning,8,10.9,1,1,1,1,118.34,5
+1154,Paid Search,Mobile,New,5,6.2,1,1,0,0,0.0,5
+1155,Paid Search,Desktop,New,8,10.3,1,1,1,1,101.34,5
+1156,Paid Search,Desktop,Returning,9,11.8,1,1,1,1,162.33,4
+1157,Paid Search,Mobile,New,6,8.2,1,1,1,0,0.0,4
+1158,Paid Search,Mobile,Returning,5,6.8,1,1,0,0,0.0,5
+1159,Paid Search,Mobile,New,4,5.3,1,0,0,0,0.0,4
+1160,Paid Search,Mobile,New,3,5.0,1,0,0,0,0.0,3
+1161,Paid Search,Mobile,Returning,1,2.3,0,0,0,0,0.0,4
+1162,Paid Search,Desktop,Returning,11,9.6,1,1,1,1,91.9,4
+1163,Paid Search,Mobile,New,3,4.6,1,0,0,0,0.0,4
+1164,Paid Search,Tablet,Returning,10,10.7,1,1,1,1,127.88,4
+1165,Paid Search,Desktop,Returning,9,9.9,1,1,1,1,110.48,5
+1166,Paid Search,Desktop,New,6,7.2,1,1,0,0,0.0,4
+1167,Paid Search,Desktop,New,6,9.5,1,1,1,0,0.0,4
+1168,Paid Search,Mobile,New,6,8.5,1,1,1,0,0.0,3
+1169,Paid Search,Mobile,New,2,2.2,0,0,0,0,0.0,2
+1170,Paid Search,Mobile,New,2,5.1,1,0,0,0,0.0,4
+1171,Paid Search,Mobile,Returning,10,8.3,1,1,1,1,77.99,5
+1172,Paid Search,Desktop,Returning,6,7.9,1,1,1,0,0.0,3
+1173,Paid Search,Desktop,Returning,10,11.1,1,1,1,1,137.53,5
+1174,Paid Search,Mobile,Returning,3,3.9,1,1,0,0,0.0,4
+1175,Paid Search,Mobile,Returning,8,9.1,1,1,1,1,89.04,5
+1176,Paid Search,Mobile,Returning,6,4.5,1,1,0,0,0.0,4
+1177,Paid Search,Desktop,Returning,9,8.8,1,1,1,1,106.54,4
+1178,Paid Search,Mobile,New,3,5.6,1,0,0,0,0.0,4
+1179,Paid Search,Desktop,New,2,1.9,0,0,0,0,0.0,3
+1180,Paid Search,Mobile,Returning,7,11.2,1,1,1,0,0.0,5
+1181,Paid Search,Desktop,New,4,4.6,1,0,0,0,0.0,3
+1182,Paid Search,Mobile,Returning,6,7.2,1,1,0,0,0.0,4
+1183,Paid Search,Mobile,Returning,3,5.9,1,0,0,0,0.0,3
+1184,Paid Search,Mobile,New,8,8.7,1,1,1,1,85.36,5
+1185,Paid Search,Desktop,Returning,8,9.6,1,1,1,1,99.93,4
+1186,Paid Search,Desktop,New,7,4.1,1,1,0,0,0.0,3
+1187,Paid Search,Mobile,Returning,3,3.5,1,0,0,0,0.0,4
+1188,Paid Search,Desktop,Returning,5,9.6,1,1,1,0,0.0,5
+1189,Paid Search,Mobile,Returning,8,7.3,1,1,0,0,0.0,4
+1190,Paid Search,Tablet,New,1,1.5,0,0,0,0,0.0,2
+1191,Paid Search,Desktop,New,1,3.6,0,0,0,0,0.0,3
+1192,Paid Search,Mobile,New,6,4.6,1,0,0,0,0.0,4
+1193,Paid Search,Mobile,New,4,4.1,0,0,0,0,0.0,2
+1194,Paid Search,Desktop,Returning,6,5.5,1,1,0,0,0.0,5
+1195,Paid Search,Mobile,Returning,10,10.6,1,1,1,1,105.45,5
+1196,Paid Search,Desktop,New,7,10.5,1,1,1,1,108.12,4
+1197,Paid Search,Mobile,New,7,4.5,1,1,0,0,0.0,3
+1198,Paid Search,Mobile,Returning,11,10.2,1,1,1,1,86.48,5
+1199,Paid Search,Mobile,Returning,7,7.8,1,1,1,0,0.0,5
+1200,Paid Search,Desktop,New,1,2.5,0,0,0,0,0.0,3
+1201,Paid Search,Mobile,New,5,5.0,1,1,0,0,0.0,3
+1202,Paid Search,Mobile,Returning,2,1.9,0,0,0,0,0.0,2
+1203,Paid Search,Mobile,New,7,7.9,1,1,1,0,0.0,4
+1204,Paid Search,Mobile,New,1,1.4,0,0,0,0,0.0,3
+1205,Paid Search,Desktop,New,1,4.0,1,0,0,0,0.0,3
+1206,Paid Search,Desktop,Returning,11,11.5,1,1,1,1,108.81,5
+1207,Paid Search,Mobile,New,3,3.7,1,0,0,0,0.0,2
+1208,Paid Search,Mobile,New,9,11.3,1,1,1,1,125.29,5
+1209,Paid Search,Desktop,New,5,4.0,1,0,0,0,0.0,3
+1210,Paid Search,Mobile,Returning,4,4.5,1,0,0,0,0.0,3
+1211,Paid Search,Desktop,New,1,1.0,0,0,0,0,0.0,3
+1212,Paid Search,Desktop,Returning,10,10.0,1,1,1,1,132.26,4
+1213,Paid Search,Desktop,New,8,9.1,1,1,1,1,98.37,4
+1214,Paid Search,Desktop,New,3,3.7,1,0,0,0,0.0,3
+1215,Paid Search,Mobile,New,3,5.9,1,0,0,0,0.0,4
+1216,Paid Search,Mobile,Returning,4,5.9,1,0,0,0,0.0,4
+1217,Paid Search,Desktop,New,5,4.1,1,0,0,0,0.0,3
+1218,Paid Search,Mobile,Returning,10,8.5,1,1,1,1,160.05,5
+1219,Paid Search,Mobile,New,1,1.1,0,0,0,0,0.0,3
+1220,Paid Search,Desktop,Returning,5,4.2,1,0,0,0,0.0,3
+1221,Paid Search,Desktop,Returning,8,10.2,1,1,1,1,130.66,5
+1222,Paid Search,Desktop,Returning,5,6.5,1,1,0,0,0.0,4
+1223,Paid Search,Mobile,New,6,4.0,1,0,0,0,0.0,4
+1224,Paid Search,Desktop,Returning,3,1.6,1,0,0,0,0.0,3
+1225,Paid Search,Desktop,Returning,8,6.9,1,1,1,0,0.0,5
+1226,Paid Search,Tablet,Returning,4,2.8,1,0,0,0,0.0,4
+1227,Paid Search,Mobile,New,2,2.3,0,0,0,0,0.0,3
+1228,Paid Search,Desktop,New,4,3.7,1,0,0,0,0.0,3
+1229,Paid Search,Mobile,Returning,6,8.5,1,1,1,0,0.0,4
+1230,Paid Search,Desktop,New,5,8.4,1,1,0,0,0.0,4
+1231,Paid Search,Mobile,New,8,6.9,1,1,1,0,0.0,4
+1232,Paid Search,Mobile,Returning,2,3.2,0,0,0,0,0.0,4
+1233,Paid Search,Mobile,New,1,2.7,0,0,0,0,0.0,4
+1234,Paid Search,Mobile,Returning,9,11.4,1,1,1,1,93.98,4
+1235,Paid Search,Mobile,New,9,11.6,1,1,1,1,116.61,5
+1236,Paid Search,Desktop,Returning,11,11.5,1,1,1,1,129.32,5
+1237,Paid Search,Mobile,Returning,8,7.4,1,1,1,0,0.0,3
+1238,Paid Search,Mobile,Returning,5,4.8,1,1,0,0,0.0,4
+1239,Paid Search,Mobile,New,3,2.1,1,0,0,0,0.0,2
+1240,Paid Search,Mobile,Returning,6,5.2,1,1,0,0,0.0,4
+1241,Paid Search,Desktop,New,4,4.5,1,0,0,0,0.0,4
+1242,Paid Search,Desktop,Returning,4,5.4,1,0,0,0,0.0,3
+1243,Paid Search,Mobile,Returning,9,11.1,1,1,1,1,120.79,5
+1244,Paid Search,Mobile,New,1,0.5,0,0,0,0,0.0,3
+1245,Paid Search,Mobile,New,3,4.1,1,0,0,0,0.0,3
+1246,Paid Search,Mobile,New,2,1.0,0,0,0,0,0.0,3
+1247,Paid Search,Mobile,New,4,3.0,1,0,0,0,0.0,3
+1248,Paid Search,Desktop,Returning,9,11.1,1,1,1,1,145.91,4
+1249,Paid Search,Desktop,Returning,8,10.7,1,1,1,1,154.8,5
+1250,Paid Search,Desktop,New,8,10.0,1,1,1,1,134.67,5
+1251,Social,Desktop,Returning,10,9.9,1,1,1,1,143.82,5
+1252,Social,Mobile,New,4,5.2,1,0,0,0,0.0,3
+1253,Social,Tablet,Returning,2,0.5,0,0,0,0,0.0,3
+1254,Social,Desktop,Returning,1,0.8,0,0,0,0,0.0,3
+1255,Social,Mobile,New,3,5.4,1,0,0,0,0.0,3
+1256,Social,Tablet,Returning,2,2.3,0,0,0,0,0.0,3
+1257,Social,Mobile,New,1,0.9,0,0,0,0,0.0,2
+1258,Social,Tablet,New,6,4.4,1,0,0,0,0.0,3
+1259,Social,Desktop,New,6,6.4,1,1,0,0,0.0,3
+1260,Social,Mobile,New,5,7.1,1,1,1,0,0.0,4
+1261,Social,Mobile,New,8,7.9,1,1,1,0,0.0,4
+1262,Social,Mobile,Returning,6,7.1,1,1,0,0,0.0,4
+1263,Social,Mobile,New,2,2.6,0,0,0,0,0.0,4
+1264,Social,Mobile,New,5,4.2,1,0,0,0,0.0,3
+1265,Social,Mobile,Returning,2,2.6,0,0,0,0,0.0,3
+1266,Social,Desktop,Returning,2,1.8,0,0,0,0,0.0,3
+1267,Social,Mobile,New,2,3.0,1,0,0,0,0.0,3
+1268,Social,Mobile,Returning,7,12.0,1,1,1,1,130.13,5
+1269,Social,Mobile,Returning,3,3.4,1,0,0,0,0.0,3
+1270,Social,Tablet,New,3,1.8,0,0,0,0,0.0,3
+1271,Social,Mobile,New,2,1.8,0,0,0,0,0.0,4
+1272,Social,Tablet,New,2,3.0,0,0,0,0,0.0,3
+1273,Social,Mobile,Returning,6,6.5,1,1,0,0,0.0,5
+1274,Social,Desktop,Returning,10,13.0,1,1,1,1,101.62,5
+1275,Social,Desktop,Returning,2,1.0,0,0,0,0,0.0,3
+1276,Social,Mobile,New,4,3.4,1,0,0,0,0.0,4
+1277,Social,Desktop,New,2,3.8,1,0,0,0,0.0,3
+1278,Social,Mobile,New,3,2.7,1,0,0,0,0.0,3
+1279,Social,Tablet,New,5,6.3,1,1,0,0,0.0,3
+1280,Social,Mobile,New,5,9.0,1,1,1,0,0.0,4
+1281,Social,Mobile,New,6,3.7,1,0,0,0,0.0,3
+1282,Social,Mobile,New,8,9.0,1,1,1,0,0.0,4
+1283,Social,Mobile,New,4,3.0,0,0,0,0,0.0,3
+1284,Social,Mobile,New,6,3.5,1,0,0,0,0.0,2
+1285,Social,Desktop,Returning,5,5.1,1,0,0,0,0.0,4
+1286,Social,Desktop,New,3,3.3,1,0,0,0,0.0,3
+1287,Social,Tablet,New,10,10.5,1,1,1,1,81.62,5
+1288,Social,Desktop,New,4,3.1,1,0,0,0,0.0,3
+1289,Social,Mobile,New,6,6.5,1,1,0,0,0.0,3
+1290,Social,Desktop,New,6,5.3,1,1,0,0,0.0,4
+1291,Social,Desktop,Returning,4,3.9,1,0,0,0,0.0,3
+1292,Social,Mobile,New,3,3.4,1,0,0,0,0.0,4
+1293,Social,Desktop,New,10,10.2,1,1,1,1,98.9,3
+1294,Social,Desktop,Returning,8,9.8,1,1,1,1,71.22,5
+1295,Social,Desktop,New,4,4.9,1,0,0,0,0.0,4
+1296,Social,Desktop,New,3,4.6,1,0,0,0,0.0,3
+1297,Social,Desktop,New,7,7.2,1,1,1,0,0.0,5
+1298,Social,Mobile,New,5,4.3,1,0,0,0,0.0,4
+1299,Social,Tablet,New,3,2.8,1,0,0,0,0.0,3
+1300,Social,Mobile,New,3,2.1,0,0,0,0,0.0,3
+1301,Social,Mobile,New,4,4.9,1,0,0,0,0.0,4
+1302,Social,Mobile,Returning,4,4.5,1,0,0,0,0.0,3
+1303,Social,Mobile,New,5,3.2,1,0,0,0,0.0,3
+1304,Social,Desktop,New,6,10.0,1,1,1,1,60.17,5
+1305,Social,Mobile,Returning,9,11.1,1,1,1,1,108.06,5
+1306,Social,Desktop,New,5,5.8,1,0,0,0,0.0,4
+1307,Social,Mobile,Returning,1,1.9,0,0,0,0,0.0,2
+1308,Social,Mobile,New,5,3.6,1,0,0,0,0.0,5
+1309,Social,Mobile,Returning,3,4.3,1,0,0,0,0.0,3
+1310,Social,Desktop,Returning,8,10.5,1,1,1,1,127.15,5
+1311,Social,Mobile,Returning,7,9.9,1,1,1,0,0.0,3
+1312,Social,Mobile,New,2,3.2,1,0,0,0,0.0,3
+1313,Social,Mobile,New,7,7.2,1,1,1,0,0.0,4
+1314,Social,Desktop,New,3,3.3,1,0,0,0,0.0,3
+1315,Social,Desktop,New,4,5.9,1,1,0,0,0.0,4
+1316,Social,Mobile,New,10,8.9,1,1,1,0,0.0,4
+1317,Social,Mobile,New,3,2.3,0,0,0,0,0.0,3
+1318,Social,Desktop,Returning,6,9.0,1,1,1,0,0.0,4
+1319,Social,Mobile,New,5,4.6,1,1,0,0,0.0,3
+1320,Social,Mobile,Returning,5,3.5,1,0,0,0,0.0,2
+1321,Social,Desktop,New,6,4.8,1,0,0,0,0.0,3
+1322,Social,Desktop,Returning,1,1.9,0,0,0,0,0.0,3
+1323,Social,Mobile,New,2,5.2,1,0,0,0,0.0,3
+1324,Social,Mobile,New,3,2.8,0,0,0,0,0.0,3
+1325,Social,Tablet,Returning,7,5.7,1,1,0,0,0.0,3
+1326,Social,Desktop,New,3,3.7,1,0,0,0,0.0,2
+1327,Social,Mobile,New,5,4.2,1,0,0,0,0.0,3
+1328,Social,Mobile,Returning,2,1.4,0,0,0,0,0.0,3
+1329,Social,Mobile,New,2,2.5,0,0,0,0,0.0,3
+1330,Social,Mobile,Returning,11,12.2,1,1,1,1,102.2,5
+1331,Social,Mobile,New,8,7.0,1,1,1,0,0.0,4
+1332,Social,Mobile,New,2,4.2,1,0,0,0,0.0,2
+1333,Social,Desktop,Returning,8,9.6,1,1,1,0,0.0,5
+1334,Social,Mobile,New,1,2.5,0,0,0,0,0.0,3
+1335,Social,Mobile,New,3,5.1,1,0,0,0,0.0,4
+1336,Social,Mobile,New,2,1.2,0,0,0,0,0.0,3
+1337,Social,Mobile,Returning,2,3.9,0,0,0,0,0.0,3
+1338,Social,Desktop,Returning,5,9.6,1,1,1,0,0.0,4
+1339,Social,Mobile,New,3,2.7,0,0,0,0,0.0,2
+1340,Social,Mobile,New,3,4.8,1,0,0,0,0.0,3
+1341,Social,Mobile,New,3,5.5,1,1,0,0,0.0,4
+1342,Social,Mobile,New,3,3.3,1,0,0,0,0.0,4
+1343,Social,Desktop,New,5,4.8,1,0,0,0,0.0,4
+1344,Social,Mobile,Returning,3,3.2,1,0,0,0,0.0,5
+1345,Social,Desktop,New,4,1.3,0,0,0,0,0.0,3
+1346,Social,Mobile,Returning,4,4.9,1,1,0,0,0.0,4
+1347,Social,Desktop,Returning,4,4.6,1,0,0,0,0.0,4
+1348,Social,Desktop,Returning,10,11.0,1,1,1,1,137.64,5
+1349,Social,Mobile,Returning,6,5.3,1,1,0,0,0.0,4
+1350,Social,Desktop,Returning,3,5.4,1,0,0,0,0.0,4
+1351,Social,Mobile,Returning,5,5.3,1,1,0,0,0.0,3
+1352,Social,Mobile,New,5,8.1,1,1,1,0,0.0,4
+1353,Social,Mobile,Returning,3,1.1,0,0,0,0,0.0,3
+1354,Social,Mobile,New,1,1.9,0,0,0,0,0.0,1
+1355,Social,Desktop,New,2,1.6,0,0,0,0,0.0,3
+1356,Social,Desktop,Returning,8,11.0,1,1,1,1,114.42,4
+1357,Social,Mobile,New,5,2.5,0,0,0,0,0.0,2
+1358,Social,Desktop,New,2,3.7,1,0,0,0,0.0,4
+1359,Social,Mobile,New,9,10.3,1,1,1,0,0.0,4
+1360,Social,Mobile,Returning,9,9.9,1,1,1,1,136.78,5
+1361,Email,Mobile,New,6,4.8,1,0,0,0,0.0,4
+1362,Email,Mobile,New,6,6.0,1,1,0,0,0.0,4
+1363,Email,Mobile,New,6,4.0,1,0,0,0,0.0,4
+1364,Email,Mobile,Returning,6,6.6,1,1,0,0,0.0,3
+1365,Email,Tablet,Returning,9,10.4,1,1,1,1,137.28,5
+1366,Email,Desktop,New,10,10.9,1,1,1,1,149.21,4
+1367,Email,Desktop,New,5,3.2,1,0,0,0,0.0,4
+1368,Email,Mobile,Returning,9,7.6,1,1,1,0,0.0,5
+1369,Email,Desktop,New,7,11.1,1,1,1,1,85.12,5
+1370,Email,Mobile,New,10,10.3,1,1,1,1,117.61,5
+1371,Email,Tablet,New,5,7.8,1,1,0,0,0.0,4
+1372,Email,Mobile,New,2,1.5,0,0,0,0,0.0,2
+1373,Email,Mobile,Returning,10,9.6,1,1,1,1,100.53,5
+1374,Email,Mobile,New,10,11.4,1,1,1,1,147.71,4
+1375,Email,Mobile,New,9,7.1,1,1,1,1,115.37,5
+1376,Email,Mobile,Returning,12,10.8,1,1,1,1,165.72,5
+1377,Email,Desktop,New,5,3.3,1,0,0,0,0.0,3
+1378,Email,Mobile,New,9,11.9,1,1,1,1,135.13,5
+1379,Email,Mobile,New,5,2.8,1,0,0,0,0.0,4
+1380,Email,Desktop,New,9,11.9,1,1,1,1,155.81,5
+1381,Email,Mobile,Returning,10,12.0,1,1,1,1,152.55,5
+1382,Email,Mobile,New,3,1.9,0,0,0,0,0.0,2
+1383,Email,Desktop,New,3,5.0,1,0,0,0,0.0,3
+1384,Email,Mobile,New,2,0.8,0,0,0,0,0.0,4
+1385,Email,Mobile,Returning,11,11.2,1,1,1,1,128.37,5
+1386,Email,Desktop,Returning,1,1.6,0,0,0,0,0.0,4
+1387,Email,Desktop,New,9,10.3,1,1,1,1,101.22,5
+1388,Email,Mobile,New,5,7.9,1,1,0,0,0.0,4
+1389,Email,Mobile,Returning,4,3.3,1,0,0,0,0.0,3
+1390,Email,Mobile,Returning,9,11.1,1,1,1,1,173.52,5
+1391,Email,Mobile,New,2,3.2,0,0,0,0,0.0,3
+1392,Email,Desktop,Returning,6,7.5,1,1,0,0,0.0,4
+1393,Email,Mobile,Returning,3,4.4,1,0,0,0,0.0,3
+1394,Email,Mobile,Returning,9,10.4,1,1,1,1,132.66,5
+1395,Email,Desktop,Returning,8,10.0,1,1,1,1,114.72,4
+1396,Email,Mobile,New,3,2.6,1,0,0,0,0.0,4
+1397,Email,Mobile,Returning,8,6.5,1,1,1,0,0.0,4
+1398,Email,Mobile,Returning,10,6.6,1,1,1,0,0.0,4
+1399,Email,Mobile,Returning,3,4.7,1,0,0,0,0.0,4
+1400,Email,Mobile,New,3,1.3,0,0,0,0,0.0,2
+1401,Email,Desktop,Returning,9,10.4,1,1,1,1,137.63,5
+1402,Email,Mobile,New,4,4.2,1,0,0,0,0.0,3
+1403,Email,Mobile,New,9,10.3,1,1,1,1,144.51,4
+1404,Email,Desktop,Returning,7,7.2,1,1,1,0,0.0,4
+1405,Email,Mobile,New,9,12.0,1,1,1,1,164.49,3
+1406,Email,Desktop,Returning,4,3.0,0,0,0,0,0.0,4
+1407,Email,Desktop,Returning,9,10.4,1,1,1,1,124.96,5
+1408,Email,Mobile,Returning,10,10.2,1,1,1,1,118.54,5
+1409,Email,Desktop,New,1,1.7,0,0,0,0,0.0,3
+1410,Email,Mobile,New,5,3.7,1,0,0,0,0.0,4
+1411,Email,Desktop,New,3,5.6,1,0,0,0,0.0,3
+1412,Email,Desktop,New,5,1.8,1,0,0,0,0.0,3
+1413,Email,Mobile,New,10,10.8,1,1,1,1,50.28,4
+1414,Email,Mobile,New,6,6.2,1,1,0,0,0.0,3
+1415,Email,Mobile,New,6,5.1,1,1,0,0,0.0,3
+1416,Email,Desktop,Returning,6,7.5,1,1,0,0,0.0,4
+1417,Email,Desktop,Returning,10,10.9,1,1,1,1,143.56,5
+1418,Email,Desktop,New,9,8.5,1,1,1,1,156.93,5
+1419,Email,Mobile,Returning,6,7.0,1,1,0,0,0.0,4
+1420,Email,Mobile,New,1,1.9,0,0,0,0,0.0,2
+1421,Email,Desktop,New,3,5.0,1,0,0,0,0.0,2
+1422,Email,Desktop,Returning,11,10.2,1,1,1,1,140.47,5
+1423,Email,Mobile,New,6,3.9,1,1,0,0,0.0,4
+1424,Email,Mobile,New,4,3.9,1,0,0,0,0.0,4
+1425,Email,Mobile,Returning,11,9.7,1,1,1,1,205.9,5
+1426,Email,Mobile,New,2,4.9,1,0,0,0,0.0,4
+1427,Email,Desktop,New,3,3.0,1,0,0,0,0.0,4
+1428,Email,Desktop,Returning,10,9.3,1,1,1,1,167.96,5
+1429,Email,Mobile,Returning,9,11.3,1,1,1,1,108.12,4
+1430,Email,Mobile,New,1,3.0,0,0,0,0,0.0,3
+1431,Direct,Mobile,Returning,4,4.2,1,0,0,0,0.0,3
+1432,Direct,Desktop,Returning,10,10.6,1,1,1,1,116.91,5
+1433,Direct,Mobile,New,2,5.3,1,0,0,0,0.0,3
+1434,Direct,Desktop,New,3,2.7,0,0,0,0,0.0,2
+1435,Direct,Mobile,New,3,0.5,0,0,0,0,0.0,2
+1436,Direct,Mobile,New,3,1.3,0,0,0,0,0.0,3
+1437,Direct,Mobile,New,2,1.8,0,0,0,0,0.0,3
+1438,Direct,Desktop,New,2,4.7,1,0,0,0,0.0,3
+1439,Direct,Mobile,New,4,3.7,1,0,0,0,0.0,4
+1440,Direct,Mobile,Returning,3,2.0,0,0,0,0,0.0,3
+1441,Direct,Desktop,New,2,1.8,0,0,0,0,0.0,2
+1442,Direct,Mobile,New,3,3.8,1,0,0,0,0.0,2
+1443,Direct,Mobile,Returning,9,10.4,1,1,1,1,167.08,5
+1444,Direct,Desktop,New,2,1.0,0,0,0,0,0.0,3
+1445,Direct,Mobile,Returning,10,9.8,1,1,1,1,113.74,5
+1446,Direct,Mobile,New,1,1.8,0,0,0,0,0.0,3
+1447,Direct,Desktop,Returning,7,10.3,1,1,1,1,177.89,5
+1448,Direct,Mobile,Returning,4,4.5,1,0,0,0,0.0,4
+1449,Direct,Mobile,New,2,1.2,0,0,0,0,0.0,3
+1450,Direct,Mobile,Returning,8,8.6,1,1,1,1,155.68,4
+1451,Direct,Mobile,Returning,10,10.1,1,1,1,1,144.79,5
+1452,Direct,Mobile,Returning,6,5.5,1,1,0,0,0.0,4
+1453,Direct,Tablet,New,6,5.6,1,1,0,0,0.0,5
+1454,Direct,Desktop,New,11,11.0,1,1,1,1,125.49,5
+1455,Direct,Mobile,New,3,4.4,1,0,0,0,0.0,4
+1456,Direct,Mobile,Returning,3,5.9,1,1,0,0,0.0,4
+1457,Direct,Mobile,New,2,1.9,0,0,0,0,0.0,3
+1458,Direct,Mobile,Returning,2,2.8,0,0,0,0,0.0,2
+1459,Direct,Mobile,New,8,10.6,1,1,1,1,103.41,4
+1460,Direct,Mobile,Returning,7,9.2,1,1,1,0,0.0,4
+1461,Direct,Mobile,New,7,8.6,1,1,1,0,0.0,3
+1462,Direct,Mobile,New,6,4.3,1,0,0,0,0.0,4
+1463,Direct,Mobile,Returning,6,6.7,1,1,0,0,0.0,4
+1464,Direct,Tablet,New,1,2.0,0,0,0,0,0.0,3
+1465,Direct,Mobile,New,4,3.3,1,0,0,0,0.0,4
+1466,Direct,Mobile,New,3,5.3,1,0,0,0,0.0,4
+1467,Direct,Desktop,Returning,7,8.3,1,1,1,0,0.0,4
+1468,Direct,Mobile,Returning,6,2.6,1,0,0,0,0.0,3
+1469,Direct,Mobile,Returning,2,2.1,0,0,0,0,0.0,3
+1470,Direct,Mobile,New,5,6.2,1,1,0,0,0.0,4
+1471,Direct,Mobile,Returning,7,10.4,1,1,1,0,0.0,5
+1472,Direct,Mobile,New,5,4.0,1,0,0,0,0.0,3
+1473,Direct,Mobile,New,1,2.3,0,0,0,0,0.0,4
+1474,Direct,Mobile,Returning,10,10.7,1,1,1,1,132.76,4
+1475,Direct,Mobile,New,6,6.7,1,1,1,0,0.0,4
+1476,Direct,Mobile,New,5,6.3,1,1,0,0,0.0,4
+1477,Direct,Mobile,New,8,9.4,1,1,1,0,0.0,4
+1478,Direct,Mobile,New,5,5.1,1,0,0,0,0.0,4
+1479,Direct,Mobile,New,10,9.5,1,1,1,1,92.98,4
+1480,Direct,Desktop,New,4,0.5,0,0,0,0,0.0,2
+1481,Direct,Desktop,New,4,3.7,1,0,0,0,0.0,3
+1482,Direct,Mobile,New,5,6.9,1,1,0,0,0.0,4
+1483,Direct,Mobile,Returning,12,9.8,1,1,1,1,141.9,5
+1484,Direct,Mobile,New,1,1.7,0,0,0,0,0.0,2
+1485,Direct,Mobile,New,6,5.0,1,1,0,0,0.0,4
+1486,Direct,Desktop,New,11,11.0,1,1,1,1,175.55,5
+1487,Direct,Desktop,Returning,9,10.6,1,1,1,1,78.07,5
+1488,Direct,Tablet,Returning,4,5.0,1,1,0,0,0.0,3
+1489,Direct,Desktop,New,8,10.8,1,1,1,1,126.48,4
+1490,Direct,Mobile,New,1,2.9,0,0,0,0,0.0,3
+1491,Direct,Mobile,Returning,4,3.0,1,0,0,0,0.0,4
+1492,Direct,Mobile,New,1,1.8,0,0,0,0,0.0,3
+1493,Direct,Desktop,New,4,2.5,0,0,0,0,0.0,3
+1494,Direct,Mobile,New,2,1.8,0,0,0,0,0.0,3
+1495,Direct,Desktop,Returning,3,6.6,1,1,0,0,0.0,4
+1496,Direct,Mobile,Returning,5,4.6,1,0,0,0,0.0,4
+1497,Direct,Mobile,Returning,4,5.1,1,0,0,0,0.0,3
+1498,Direct,Desktop,New,2,2.2,0,0,0,0,0.0,2
+1499,Direct,Desktop,Returning,2,2.4,0,0,0,0,0.0,4
+1500,Direct,Desktop,Returning,10,9.2,1,1,1,0,0.0,5

@@ -1,0 +1,741 @@
+---
+title: "NexStyle Marketing Analytics Report"
+subtitle: "Customer Journey, Channel Performance, SEO, SEM and Future Marketing Technologies"
+author: "Israel Obokohwo (NF1041893)"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  pdf_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    latex_engine: pdflatex
+    fig_caption: false
+    keep_tex: true
+    md_extensions: "-tex_math_dollars"
+geometry: margin=2.2cm
+fontsize: 11pt
+linkcolor: NavyBlue
+urlcolor: NavyBlue
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{multirow}
+  - \usepackage{float}
+  - \usepackage[dvipsnames]{xcolor}
+  - \usepackage{colortbl}
+  - \usepackage{caption}
+  - \captionsetup[table]{skip=4pt}
+  - \usepackage{fancyhdr}
+  - \pagestyle{fancy}
+  - \fancyhf{}
+  - \fancyhead[L]{\small NexStyle Marketing Analytics}
+  - \fancyhead[R]{\small Week 9 Activity}
+  - \fancyfoot[C]{\small \thepage}
+  - \renewcommand{\headrulewidth}{0.4pt}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.pos = "H", out.width = "100%")
+library(dplyr)
+library(knitr)
+
+PROJECT_DIR <- "C:/Users/israe/Desktop/Week 9 - Marketing Analytics"
+rds <- file.path(PROJECT_DIR, "nexstyle_results.rds")
+if (!file.exists(rds)) source(file.path(PROJECT_DIR, "NexStyle_Marketing_Analytics.R"))
+R <- readRDS(rds)
+
+has_ke <- requireNamespace("kableExtra", quietly = TRUE)
+if (has_ke) library(kableExtra)
+
+# Table helper. Falls back gracefully if kableExtra is unavailable.
+tbl <- function(df, caption, digits = 2, small = TRUE, scale = FALSE, align = NULL) {
+  k <- kable(df, format = "latex", booktabs = TRUE, digits = digits,
+             caption = caption, linesep = "", align = align,
+             format.args = list(big.mark = ","))
+  if (has_ke) {
+    opts <- c("striped", "hold_position")
+    if (scale) opts <- c(opts, "scale_down")
+    k <- kable_styling(k, latex_options = opts,
+                       font_size = if (small && !scale) 8.5 else NULL)
+  }
+  k
+}
+fig <- function(name) knitr::include_graphics(file.path(PROJECT_DIR, "figures", name))
+d  <- function(x, n = 2) formatC(x, format = "f", digits = n, big.mark = ",")
+pc <- function(x, n = 1) paste0(formatC(x, format = "f", digits = n), "%")
+mn <- function(x, n = 0) paste0("$", formatC(x, format = "f", digits = n, big.mark = ","))
+
+fr <- R$funnel_rates; ft <- R$funnel_tbl; ch <- R$channel_perf
+st <- R$sem_totals;  tr <- R$trap
+em <- ch %>% filter(Channel == "Email"); so <- ch %>% filter(Channel == "Social")
+og <- ch %>% filter(Channel == "Organic"); ps <- ch %>% filter(Channel == "Paid Search")
+dr <- ch %>% filter(Channel == "Direct")
+
+# Named keywords used in the narrative, derived rather than hard-coded.
+seo_star   <- R$seo %>% arrange(desc(Revenue)) %>% slice(1)
+seo_weak   <- R$seo %>% arrange(Revenue_per_1k_Impressions) %>% slice(1)
+near_break <- R$seo_upside %>% filter(Position <= 8) %>% arrange(desc(Revenue)) %>% slice(1)
+low_prio   <- R$seo_upside %>% arrange(Revenue_Upside) %>% slice(1:2)
+```
+
+\newpage
+
+# Executive summary
+
+NexStyle converts `r pc(fr$Overall_Conversion_Rate)` of website sessions into a purchase, which is a strong headline number for online fashion retail. The problem is not that NexStyle cannot sell. The problem is that it is spending money to attract the wrong traffic and losing its most engaged shoppers at a single, identifiable point in the journey.
+
+Five findings drive every recommendation in this report.
+
+**The journey leaks hardest between the product page and the cart.** Of the `r ft$Customers[2]` sessions that reach a product page, `r ft$Customers_Lost[3]` end without an item being added to the cart. That is a `r pc(ft$Drop_Off_Rate[3])` drop-off, larger in both absolute and percentage terms than any other hand-off. A five percentage point improvement at this one step is worth `r mn(R$stage_uplift$Extra_Revenue[1])` per 500 sessions, more than the same improvement anywhere else in the funnel.
+
+**Traffic volume and traffic value are not the same thing.** Social contributes `r pc(so$Traffic_Share)` of sessions but only `r pc(so$Revenue_Share)` of revenue, at `r mn(so$Revenue_per_Visitor, 2)` per visitor. Email contributes `r pc(em$Traffic_Share)` of sessions and `r pc(em$Revenue_Share)` of revenue, at `r mn(em$Revenue_per_Visitor, 2)` per visitor. Email visitors are worth `r d(em$Revenue_per_Visitor / so$Revenue_per_Visitor, 1)` times what Social visitors are worth.
+
+**Retention is the single largest untapped lever.** Returning visitors convert at `r pc(R$ret$Conversion_Rate)` against `r pc(R$new$Conversion_Rate)` for new visitors, and generate `r d(R$ret$Revenue_per_Customer / R$new$Revenue_per_Customer, 1)` times the revenue per session. They are `r pc(R$ret$Customer_Share)` of sessions and `r pc(R$ret$Revenue_Share)` of revenue.
+
+**Half the SEO portfolio is parked outside the click zone.** `r nrow(R$seo_opportunities)` of `r nrow(R$seo)` keywords rank beyond position 5. They hold `r pc(sum(R$seo_opportunities$Impressions)/sum(R$seo$Impressions))` of all impressions but earn only `r pc(sum(R$seo_opportunities$Clicks)/sum(R$seo$Clicks))` of all clicks. Lifting them to the click-through rate that top-ranked keywords already achieve models out at roughly `r mn(sum(R$seo_upside$Revenue_Upside))` in additional revenue.
+
+**Paid search is profitable in aggregate and badly distributed underneath.** The account returns `r d(st$Blended_ROAS)` dollars per dollar spent, but individual campaigns range from `r d(min(R$sem$ROAS))` to `r d(max(R$sem$ROAS))`, and cost per acquisition ranges from `r mn(min(R$sem$CPA), 2)` to `r mn(max(R$sem$CPA), 2)`. The single largest campaign by spend, `r tr$Campaign`, absorbs `r pc(tr$Cost/st$Cost)` of the budget and returns `r pc(tr$Revenue/st$Revenue)` of paid revenue.
+
+The recommended actions follow directly. Fix the product-page-to-cart step first because it is worth the most. Shift the additional `r mn(R$new_budget)` paid-search budget into the five campaigns that clear a `r d(R$roas_increase, 1)`x return, and cut `r mn(sum(R$reallocation$Suggested_Cut))` out of the three that do not. Build a retention programme, because moving the traffic mix five points toward returning visitors is worth more than most media spending. Work the high-demand, low-rank keywords rather than the ones that already rank well.
+
+\newpage
+
+# Data, method and quality checks
+
+Three datasets were supplied and all analysis was carried out in R using the `dplyr` package. No data cleaning was required.
+
+- **NexStyle_Customer_Journey.csv** contains `r nrow(R$journey)` website sessions with channel, device, customer type, pages viewed, session duration, five binary funnel flags, revenue and a satisfaction score.
+- **NexStyle_SEO.csv** contains `r nrow(R$seo)` organic keywords with impressions, clicks, average search position, conversions and revenue. This is the shape of data that Google Search Console produces once it is joined to site analytics.
+- **NexStyle_SEM.csv** contains `r nrow(R$sem)` paid-search campaigns with impressions, clicks, cost, conversions and revenue, equivalent to a Google Ads campaign export joined to conversion tracking.
+
+Before any metric was calculated the funnel flags were tested for logical consistency. Every checked condition returned zero violations, which means the funnel is strictly nested and stage counts can be read as a true sequence rather than as five independent indicators.
+
+```{r}
+tbl(R$data_quality, "Data quality checks carried out before analysis", digits = 0,
+    align = c("l", "r"))
+```
+
+Two conventions are used throughout. Stage progression rates measure movement from the immediately preceding stage, not from the original visitor base, so a `r pc(fr$Cart_to_Checkout_Rate)` cart-to-checkout rate means `r pc(fr$Cart_to_Checkout_Rate)` of people who added to cart went on to checkout. All revenue figures are the observed revenue in the supplied data and no attribution model has been applied.
+
+\newpage
+
+# Part 1. Customer journey performance
+
+## What the numbers show
+
+```{r}
+tbl(ft %>%
+      select(Stage, Customers, `Progression rate (%)` = Progression_Rate,
+             `Customers lost` = Customers_Lost, `Drop-off (%)` = Drop_Off_Rate,
+             `Share of visitors (%)` = Share_of_Visitors),
+    "Customer journey funnel with stage progression and drop-off", scale = TRUE)
+```
+
+```{r out.width="95%", fig.align="center"}
+fig("fig01_funnel.png")
+```
+
+Reading the funnel from the top, `r pc(fr$Visit_to_ProductView_Rate)` of visitors reach a product page, `r pc(fr$ProductView_to_Cart_Rate)` of those add an item to the cart, `r pc(fr$Cart_to_Checkout_Rate)` of carts reach checkout, and `r pc(fr$Checkout_to_Purchase_Rate)` of checkouts complete. The compound result is an overall conversion rate of `r pc(fr$Overall_Conversion_Rate)`.
+
+## Where the greatest opportunity sits
+
+The top-line rates alone would suggest the checkout is the weakest step, since `r pc(fr$Cart_to_Checkout_Rate)` and `r pc(fr$Checkout_to_Purchase_Rate)` are lower percentages than `r pc(fr$Visit_to_ProductView_Rate)`. Counting customers rather than percentages tells a different story. The product view to add-to-cart step loses `r ft$Customers_Lost[3]` people. The next largest loss is `r ft$Customers_Lost[2]` at the visit-to-product-view step, then `r ft$Customers_Lost[4]` at checkout and `r ft$Customers_Lost[5]` at purchase. The product-page step is therefore both the steepest percentage fall at `r pc(ft$Drop_Off_Rate[3])` and the largest absolute loss.
+
+The reason this matters is that the people at this stage are already qualified. They arrived, they searched or browsed, and they opened a product. Their intent is high and something on the product page is failing to convert that intent.
+
+Because a percentage point is worth different amounts at different stages, the table below models what a five percentage point improvement would be worth at each hand-off, holding every other rate constant. Average order value across the dataset is `r mn(R$aov_overall, 2)`.
+
+```{r}
+tbl(R$stage_uplift %>%
+      select(`Hand-off` = Hand_Off, `Current rate (%)` = Current_Rate,
+             `Extra purchases` = Extra_Purchases, `Extra revenue ($)` = Extra_Revenue),
+    "Value of a five percentage point improvement at each hand-off, per 500 sessions",
+    scale = TRUE)
+```
+
+The product view to add-to-cart step is worth `r mn(R$stage_uplift$Extra_Revenue[1])` per 500 sessions, ahead of every other option. It is both the biggest leak and the most valuable one to fix.
+
+## What NexStyle should investigate
+
+The data identifies where customers leave. It cannot say why. The honest position is that `r ft$Customers_Lost[3]` people opened a product page and chose not to add the item, and the cause has to be established through further investigation rather than inferred from the funnel. Priorities for that investigation:
+
+1. **Fit and sizing information.** In apparel and footwear this is the most common reason a shopper stalls on a product page. Size charts, fit notes and customer fit feedback should be reviewed for coverage and clarity.
+2. **Price and total cost visibility.** If shipping cost or duty only appears later, some of the hesitation on the product page is actually price uncertainty.
+3. **Product content quality.** Image count, zoom, video, and the completeness of material and care descriptions vary by category and should be audited against add-to-cart rate by category.
+4. **Returns policy prominence.** A visible, generous returns policy reduces the perceived risk of buying clothing that has not been tried on.
+5. **Device experience.** Mobile product pages should be tested separately, since the interaction cost of adding to cart is higher on a small screen.
+
+Session recordings, on-page exit surveys and A/B tests are the appropriate next tools. The funnel has done its job by pointing to the right page.
+
+\newpage
+
+# Part 2. Marketing channel performance
+
+## What the numbers show
+
+```{r}
+tbl(ch %>% arrange(desc(Revenue_per_Visitor)) %>%
+      select(Channel, Visitors, Purchases, `Conv. rate (%)` = Conversion_Rate,
+             `Revenue ($)` = Total_Revenue, `Rev./visitor ($)` = Revenue_per_Visitor,
+             `AOV ($)` = Avg_Order_Value, `Traffic share (%)` = Traffic_Share,
+             `Revenue share (%)` = Revenue_Share),
+    "Channel performance ranked by revenue per visitor", scale = TRUE)
+```
+
+```{r out.width="92%", fig.align="center"}
+fig("fig02_channel_share.png")
+```
+
+```{r out.width="88%", fig.align="center"}
+fig("fig03_channel_map.png")
+```
+
+## Interpretation
+
+**Email is the strongest channel on quality.** It converts at `r pc(em$Conversion_Rate)`, produces `r mn(em$Revenue_per_Visitor, 2)` per visitor and carries the highest average order value at `r mn(em$Avg_Order_Value, 2)`. It does this on only `r em$Visitors` sessions, `r pc(em$Traffic_Share)` of traffic, yet returns `r pc(em$Revenue_Share)` of revenue. Email is reaching people who already know NexStyle and are close to a decision.
+
+**Organic is the strongest channel on contribution.** It is the largest single revenue source at `r mn(og$Total_Revenue)`, `r pc(og$Revenue_Share)` of the total, converting `r pc(og$Conversion_Rate)` of `r og$Visitors` sessions. It combines useful scale with above-average quality, which is the most durable position a channel can hold because the traffic is not rented.
+
+**Paid Search performs respectably.** At `r pc(ps$Conversion_Rate)` conversion and `r mn(ps$Revenue_per_Visitor, 2)` per visitor it sits in the middle of the pack. It has the lowest average order value at `r mn(ps$Avg_Order_Value, 2)`, which is consistent with paid search capturing more price-sensitive, deal-driven demand.
+
+**Direct is small but healthy.** `r dr$Visitors` sessions at `r pc(dr$Conversion_Rate)` conversion and an average order value of `r mn(dr$Avg_Order_Value, 2)`. Direct traffic is largely a reflection of brand strength built by the other channels rather than an independent lever.
+
+**Social is the clear underperformer.** It is the second largest source of traffic at `r so$Visitors` sessions, `r pc(so$Traffic_Share)` of the total, but converts at only `r pc(so$Conversion_Rate)` and returns `r mn(so$Revenue_per_Visitor, 2)` per visitor. Its cart rate is the lowest of any channel at `r pc(so$Cart_Rate)` and so is its satisfaction score at `r d(so$Avg_Satisfaction)`. The gap between `r pc(so$Traffic_Share)` of traffic and `r pc(so$Revenue_Share)` of revenue is the clearest single misalignment in the channel mix.
+
+Judging Social on traffic alone would rank it second. Judging it on revenue per visitor ranks it last by a wide margin, at roughly a quarter of Email's value per session. This is why channel decisions cannot be made from volume.
+
+## Recommended action
+
+- **Increase attention: Email and Organic.** Both convert well above average and both are owned rather than rented. Email deserves more send volume, better segmentation and expanded triggered flows. Organic deserves the content and technical investment described in Part 5.
+- **Maintain: Paid Search and Direct.** Paid Search is working at an acceptable level and should be optimised campaign by campaign rather than expanded wholesale. Direct needs no separate action.
+- **Investigate before spending more: Social.** The low cart rate suggests a mismatch between what the creative promises and what the landing page delivers, or an audience that is browsing rather than shopping. Before any budget decision, NexStyle should check landing page relevance, whether social traffic is being dropped onto the homepage instead of the featured product, the device split, and whether the campaigns are optimising for clicks rather than conversions. Social may still be valuable for reach and discovery, but it should be measured on assisted conversions and new-customer acquisition, not on last-click revenue alone.
+
+\newpage
+
+# Part 3. New versus returning customers
+
+## What the numbers show
+
+```{r}
+tbl(R$customer_type_perf %>%
+      select(`Customer type` = Customer_Type, Customers,
+             `Avg pages` = Avg_Pages_Viewed, `Avg minutes` = Avg_Session_Minutes,
+             `Conv. rate (%)` = Conversion_Rate,
+             `Revenue/customer ($)` = Revenue_per_Customer,
+             `Total revenue ($)` = Total_Revenue, `AOV ($)` = Avg_Order_Value,
+             `Satisfaction` = Avg_Satisfaction,
+             `Revenue share (%)` = Revenue_Share),
+    "New versus returning customer behaviour", scale = TRUE)
+```
+
+```{r out.width="100%", fig.align="center"}
+fig("fig04_new_vs_returning.png")
+```
+
+```{r}
+tbl(R$retention_gap %>% rename(`Returning / New` = Multiple),
+    "Returning customers relative to new customers", small = FALSE)
+```
+
+## Interpretation
+
+Returning customers are more engaged, more likely to buy and more valuable, and the gap is not marginal on any of the three.
+
+On engagement, returning visitors view `r d(R$ret$Avg_Pages_Viewed)` pages against `r d(R$new$Avg_Pages_Viewed)` and stay `r d(R$ret$Avg_Session_Minutes)` minutes against `r d(R$new$Avg_Session_Minutes)`. They also add to cart on `r pc(R$ret$Cart_Rate)` of sessions against `r pc(R$new$Cart_Rate)` for new visitors, which is a direct link back to the funnel problem identified in Part 1. Familiarity with the site, the sizing and the returns policy appears to remove much of the hesitation that stops new customers at the product page.
+
+On purchase likelihood, returning visitors convert at `r pc(R$ret$Conversion_Rate)` against `r pc(R$new$Conversion_Rate)`, a factor of `r d(R$ret$Conversion_Rate / R$new$Conversion_Rate)`.
+
+On value, returning visitors generate `r mn(R$ret$Revenue_per_Customer, 2)` per session against `r mn(R$new$Revenue_per_Customer, 2)`, a factor of `r d(R$ret$Revenue_per_Customer / R$new$Revenue_per_Customer)`. Part of that is the higher conversion rate and part is a larger basket, `r mn(R$ret$Avg_Order_Value, 2)` against `r mn(R$new$Avg_Order_Value, 2)`. Satisfaction is also higher, `r d(R$ret$Avg_Satisfaction)` against `r d(R$new$Avg_Satisfaction)`.
+
+The commercial consequence is stark. Returning visitors are `r pc(R$ret$Customer_Share)` of sessions and `r pc(R$ret$Revenue_Share)` of revenue. NexStyle is running a business in which a minority of its traffic produces almost three quarters of its money.
+
+## What this means for retention
+
+Every new customer acquired is worth relatively little on the visit that acquires them. The value is realised on the return visit. This reframes acquisition spending: the correct question is not what a new visitor is worth today but whether NexStyle has a reliable mechanism for bringing them back.
+
+The table below models what happens to revenue as the traffic mix shifts toward returning visitors, holding each group's behaviour constant.
+
+```{r}
+tbl(R$mix_shift %>%
+      select(`Returning share of sessions (%)` = Returning_Share,
+             `Expected revenue per 500 sessions ($)` = Expected_Revenue,
+             `Uplift vs today ($)` = Uplift_vs_Today,
+             `Uplift (%)` = Uplift_Percent),
+    "Revenue impact of shifting the traffic mix toward returning visitors",
+    scale = TRUE)
+```
+
+Moving the returning share from `r pc(R$ret$Customer_Share)` to 50% is worth roughly `r mn(R$mix_shift$Uplift_vs_Today[R$mix_shift$Returning_Share == 50])` per 500 sessions, around `r pc(R$mix_shift$Uplift_Percent[R$mix_shift$Returning_Share == 50])` more revenue, without buying a single extra visitor.
+
+## Two recommended retention actions
+
+**1. A structured post-purchase and post-visit email programme.** Email is already the highest-value channel at `r mn(em$Revenue_per_Visitor, 2)` per visitor, so it is the natural vehicle. This means a welcome series for first-time visitors, a browse-abandonment trigger, a cart-abandonment trigger, and a post-delivery sequence that requests a review and recommends complementary items. The measurable target is the returning share of sessions and the repeat purchase rate within 90 days.
+
+**2. A reason to create an account and come back.** A loyalty scheme with points on purchase, early access to new collections, free returns for members, and saved sizing profiles. The saved sizing profile is particularly relevant here because it directly attacks the product-page hesitation identified in Part 1 and would be expected to lift the add-to-cart rate for returning visitors even further. The measurable targets are account creation rate, member share of revenue and 90-day repeat rate.
+
+A third supporting action worth noting is to stop treating Social purely as an acquisition channel. If its visitors rarely convert on the first session, its value has to be captured by getting them into the email or loyalty programme, which makes email capture the correct primary objective for social landing pages.
+
+\newpage
+
+# Part 4. SEO performance
+
+## What the numbers show
+
+Across `r nrow(R$seo)` keywords, organic search delivered `r format(R$seo_totals$Impressions, big.mark=",")` impressions, `r format(R$seo_totals$Clicks, big.mark=",")` clicks and `r mn(R$seo_totals$Revenue)` in revenue, at a blended click-through rate of `r pc(R$seo_totals$Blended_CTR)`, a conversion rate of `r pc(R$seo_totals$Blended_Conv_Rate)` and `r mn(R$seo_totals$Blended_RPC, 2)` per click.
+
+```{r}
+tbl(R$seo %>% arrange(desc(Revenue)) %>%
+      select(Keyword, Impressions, Clicks, Position, `CTR (%)` = CTR,
+             Conversions, `Conv. rate (%)` = Conversion_Rate,
+             `Revenue ($)` = Revenue, `Rev./click ($)` = Revenue_per_Click),
+    "Organic keyword performance, ranked by revenue", scale = TRUE)
+```
+
+```{r out.width="92%", fig.align="center"}
+fig("fig05_seo_position_ctr.png")
+```
+
+The relationship between search position and click-through rate is the dominant pattern in this dataset, and it is steep.
+
+```{r}
+tbl(R$ctr_by_band %>%
+      select(`Position band` = Position_Band, Keywords,
+             `Avg position` = Avg_Position, `Avg CTR (%)` = Avg_CTR,
+             `Avg conv. rate (%)` = Avg_Conv_Rate,
+             `Avg rev./click ($)` = Avg_RPC, `Revenue ($)` = Revenue),
+    "The SEO value curve: performance by search position band", scale = TRUE)
+```
+
+Keywords ranked in the top five positions average around a `r pc(mean(R$ctr_by_band$Avg_CTR[1:2]))` click-through rate. Keywords beyond position eight average `r pc(R$ctr_by_band$Avg_CTR[4])`. Conversion rate also falls with position, from `r pc(R$ctr_by_band$Avg_Conv_Rate[1])` in the top band to `r pc(R$ctr_by_band$Avg_Conv_Rate[4])` in the lowest, which suggests that low-ranking keywords are not only harder to click but are also attracting slightly less commercially ready searchers.
+
+## One strong performer
+
+**`r seo_star$Keyword`.** It ranks at position `r d(seo_star$Position, 1)`, earns `r format(seo_star$Clicks, big.mark=",")` clicks from `r format(seo_star$Impressions, big.mark=",")` impressions for a `r pc(seo_star$CTR)` click-through rate, converts `r pc(seo_star$Conversion_Rate)` of those clicks, and generates `r mn(seo_star$Revenue)` at `r mn(seo_star$Revenue_per_Click, 2)` per click. Every metric points the same way: strong demand, strong rank, strong click behaviour, strong commercial intent. This keyword should be defended rather than improved. The action is to protect the ranking, keep the page current, and monitor for competitor movement.
+
+## One important growth opportunity
+
+**`r R$seo_upside$Keyword[1]`.** It attracts `r format(R$seo_upside$Impressions[1], big.mark=",")` impressions, among the highest in the portfolio, but ranks at position `r d(R$seo_upside$Position[1], 1)` and therefore converts that demand into only `r format(R$seo_upside$Clicks[1], big.mark=",")` clicks, a `r pc(R$seo_upside$CTR[1])` click-through rate. Critically, the traffic it does deliver is good: it converts at `r pc(R$seo_upside$Conversion_Rate[1])` and returns `r mn(R$seo_upside$Revenue_per_Click[1], 2)` per click, which is above the portfolio average of `r mn(R$seo_totals$Blended_RPC, 2)`. Demand is proven, commercial quality is proven, and the only broken link in the chain is ranking. That combination is what defines a genuine SEO opportunity rather than a vanity target.
+
+## One lower-priority keyword
+
+**`r seo_weak$Keyword`.** It draws `r format(seo_weak$Impressions, big.mark=",")` impressions but ranks at position `r d(seo_weak$Position, 1)` with a `r pc(seo_weak$CTR)` click-through rate, the lowest conversion rate in the portfolio at `r pc(seo_weak$Conversion_Rate)`, and the lowest revenue per click at `r mn(seo_weak$Revenue_per_Click, 2)`. It produces `r mn(seo_weak$Revenue)` in total. The distinction from the growth opportunity above matters: this keyword has demand but weak commercial quality, so even a successful ranking improvement would deliver low-value clicks. It is broad and informational rather than purchase-oriented. It should sit at the bottom of the priority list, not because it has no traffic, but because the traffic it has does not buy.
+
+The general principle this illustrates is that a keyword deserves investment when high demand, weak ranking and good commercial quality appear together. Demand alone is not enough.
+
+\newpage
+
+# Part 5. Finding SEO opportunities
+
+## Keywords ranked beyond position 5
+
+`r nrow(R$seo_opportunities)` of `r nrow(R$seo)` keywords have an average position greater than 5. Sorted by search demand:
+
+```{r}
+tbl(R$seo_opportunities %>%
+      select(Keyword, Impressions, Position, Clicks, `CTR (%)` = CTR,
+             Conversions, `Conv. rate (%)` = Conversion_Rate,
+             `Revenue ($)` = Revenue, `Rev./click ($)` = Revenue_per_Click),
+    "Keywords with average position greater than 5, ranked by impressions",
+    scale = TRUE)
+```
+
+This group holds `r pc(sum(R$seo_opportunities$Impressions)/sum(R$seo$Impressions))` of all organic impressions but converts them into only `r pc(sum(R$seo_opportunities$Clicks)/sum(R$seo$Clicks))` of all organic clicks and `r pc(sum(R$seo_opportunities$Revenue)/sum(R$seo$Revenue))` of organic revenue. NexStyle is visible for this demand and is not capturing it.
+
+## Sizing the prize
+
+The chain that turns a keyword into money runs **search demand into search position into clicks into conversions into revenue**. In this group the first link is strong and the second is broken, which chokes everything downstream. To estimate what fixing the second link is worth, each keyword's impressions were re-projected at the average click-through rate that keywords ranking in the top four positions already achieve, `r pc(R$target_ctr)`, while holding the keyword's own revenue per click constant.
+
+```{r}
+tbl(R$seo_upside %>%
+      select(Keyword, Impressions, Position, `CTR (%)` = CTR, Clicks,
+             `Extra clicks` = Additional_Clicks, `Revenue now ($)` = Revenue,
+             `Revenue projected ($)` = Projected_Revenue,
+             `Upside ($)` = Revenue_Upside),
+    "Modelled revenue upside from lifting position>5 keywords to a top-4 click-through rate",
+    digits = 0, scale = TRUE)
+```
+
+```{r out.width="92%", fig.align="center"}
+fig("fig06_seo_upside.png")
+```
+
+Total modelled upside across the group is `r mn(sum(R$seo_upside$Revenue_Upside))`. This is a planning estimate, not a forecast. It assumes revenue per click holds as volume grows, which is optimistic, and it says nothing about how difficult each ranking gain would be to achieve.
+
+## Priority list and reasoning
+
+**First priority: `r R$seo_upside$Keyword[1]`, `r R$seo_upside$Keyword[2]` and `r R$seo_upside$Keyword[3]`.** These three combine the largest impression volumes in the portfolio with positions of `r d(R$seo_upside$Position[1],1)`, `r d(R$seo_upside$Position[2],1)` and `r d(R$seo_upside$Position[3],1)`, so they sit well outside the click zone. Between them they account for roughly `r mn(sum(R$seo_upside$Revenue_Upside[1:3]))` of the modelled upside. The demand already exists and NexStyle already appears for it, which makes these ranking problems rather than demand problems.
+
+**Second priority: `r near_break$Keyword`.** It ranks at position `r d(near_break$Position,1)`, close to the first page break, and it already converts at `r pc(near_break$Conversion_Rate)` with `r mn(near_break$Revenue)` in revenue. A small ranking movement here is likely to be cheaper to achieve than a move from position 12 and the traffic is proven to convert.
+
+**Deprioritise: `r low_prio$Keyword[1]` and `r low_prio$Keyword[2]`.** Both already sit just outside position 5 with click-through rates near `r pc(mean(low_prio$CTR))`, so the remaining headroom is small and the modelled upside is under `r mn(max(low_prio$Revenue_Upside))` each.
+
+## Expected effect on performance
+
+If the priority keywords moved into the top four positions, the mechanism is straightforward. Impressions stay roughly the same because demand has not changed. Click-through rate rises because position drives clicks, as the value curve in Part 4 demonstrates. Clicks convert at each keyword's established rate. Revenue follows. The additional traffic is also free at the margin, unlike the paid search discussed in Part 6, which is why organic ranking improvements compound in a way that media spending does not.
+
+The practical work is content depth on the target pages, internal linking from the high-authority pages that already rank well, technical fixes to page speed and indexing, and structured data for products and reviews.
+
+\newpage
+
+# Part 6. SEM performance
+
+## What the numbers show
+
+Across `r nrow(R$sem)` campaigns, NexStyle spent `r mn(st$Cost)` and generated `r mn(st$Revenue)` from `r format(st$Conversions, big.mark=",")` conversions. Blended return on ad spend is `r d(st$Blended_ROAS)`x, blended cost per acquisition is `r mn(st$Blended_CPA, 2)`, blended cost per click is `r mn(st$Blended_CPC, 2)` and gross profit after media cost is `r mn(st$Gross_Profit)`.
+
+```{r}
+tbl(R$sem %>% arrange(desc(ROAS)) %>%
+      select(Campaign, Impressions, Clicks, `Cost ($)` = Cost, Conversions,
+             `Revenue ($)` = Revenue, `CTR (%)` = CTR, `CPC ($)` = CPC,
+             `Conv. rate (%)` = Conversion_Rate, `CPA ($)` = CPA, ROAS),
+    "Paid search campaign performance, ranked by return on ad spend", scale = TRUE)
+```
+
+```{r out.width="92%", fig.align="center"}
+fig("fig07_sem_roas.png")
+```
+
+## Classification
+
+Campaigns were classified using return on ad spend as the primary decision metric, with conversion rate and cost per acquisition used to confirm each call. The thresholds are a return of `r d(R$roas_increase, 1)`x or better for increased investment and below `r d(R$roas_reduce, 1)`x for reduced investment, set relative to the `r d(st$Blended_ROAS)`x account average.
+
+```{r}
+tbl(R$sem %>% arrange(desc(ROAS)) %>%
+      select(Campaign, `Conv. rate (%)` = Conversion_Rate, `CPA ($)` = CPA,
+             ROAS, `Gross profit ($)` = Gross_Profit, Decision),
+    "Campaign classification with supporting metrics", scale = TRUE)
+```
+
+```{r}
+tbl(R$sem %>% group_by(Decision) %>%
+      summarise(Campaigns = n(), `Cost ($)` = sum(Cost),
+                `Revenue ($)` = sum(Revenue), Conversions = sum(Conversions),
+                `Group ROAS` = sum(Revenue)/sum(Cost),
+                `Group CPA ($)` = sum(Cost)/sum(Conversions)),
+    "Spend and return by decision group", scale = TRUE)
+```
+
+**Increase investment.** Brand Search and Remarketing Search are the two standout campaigns, returning `r d(R$sem$ROAS[R$sem$Campaign=="Brand Search"])`x and `r d(R$sem$ROAS[R$sem$Campaign=="Remarketing Search"])`x at costs per acquisition of `r mn(R$sem$CPA[R$sem$Campaign=="Brand Search"], 2)` and `r mn(R$sem$CPA[R$sem$Campaign=="Remarketing Search"], 2)`. Both convert above `r pc(7.5, 0)`, both have the lowest cost per click in the account, and together they consume only `r pc(sum(R$sem$Cost[R$sem$Campaign %in% c("Brand Search","Remarketing Search")])/st$Cost)` of the budget while producing `r pc(sum(R$sem$Revenue[R$sem$Campaign %in% c("Brand Search","Remarketing Search")])/st$Revenue)` of paid revenue. They are underfunded relative to their performance. Athletic Wear Search, Running Shoes Search and Mens Casualwear Search join them: all three clear `r d(R$roas_increase, 1)`x, all three convert near `r pc(6.8, 1)`, and all three hold cost per acquisition below the account average of `r mn(st$Blended_CPA, 2)`. These are high-intent product searches, which is exactly the kind of query paid search should be buying.
+
+One caveat applies to Brand Search. Some of the traffic it buys would arrive organically anyway if the ad were switched off, so its measured `r d(R$sem$ROAS[R$sem$Campaign=="Brand Search"])`x return overstates its incremental value. It should still be funded, both to defend against competitors bidding on the brand name and because it remains the cheapest acquisition in the account, but its return should be validated with a geographic holdout test rather than taken at face value.
+
+**Maintain and monitor.** Accessories Search at `r d(R$sem$ROAS[R$sem$Campaign=="Accessories Search"])`x and Womens Fashion Search at `r d(R$sem$ROAS[R$sem$Campaign=="Womens Fashion Search"])`x are both profitable and sit near the account average. Womens Fashion Search deserves closer attention because it is the second largest line of spend at `r mn(R$sem$Cost[R$sem$Campaign=="Womens Fashion Search"])` and its conversion rate of `r pc(R$sem$Conversion_Rate[R$sem$Campaign=="Womens Fashion Search"])` is below the campaigns in the increase group, which pushes its cost per acquisition to `r mn(R$sem$CPA[R$sem$Campaign=="Womens Fashion Search"], 2)`. It attracts clicks efficiently but converts them less well, which points at keyword match types, landing page relevance, or a category with a longer decision cycle.
+
+**Reduce investment.** New Collection Launch at `r d(R$sem$ROAS[R$sem$Campaign=="New Collection Launch"])`x, Competitor Keywords at `r d(R$sem$ROAS[R$sem$Campaign=="Competitor Keywords"])`x and Summer Fashion Awareness at `r d(R$sem$ROAS[R$sem$Campaign=="Summer Fashion Awareness"])`x consume `r pc(sum(R$sem$Cost[R$sem$Decision=="Reduce investment"])/st$Cost)` of the budget for `r pc(sum(R$sem$Revenue[R$sem$Decision=="Reduce investment"])/st$Revenue)` of paid revenue. Competitor Keywords has the highest cost per click in the account at `r mn(R$sem$CPC[R$sem$Campaign=="Competitor Keywords"], 2)`, which is the expected outcome of bidding on rivals' brand terms against those rivals. Summer Fashion Awareness is examined in detail in the next section.
+
+\newpage
+
+# Part 7. The CTR trap
+
+## The manager's claim
+
+The claim under examination is that a campaign with a high click-through rate must be one of the best campaigns, because customers are clicking the advertisement. Ranking the account by click-through rate tests it directly.
+
+```{r}
+tbl(R$sem_by_ctr %>%
+      select(Campaign, `CTR (%)` = CTR, `CTR rank` = CTR_Rank,
+             `Conv. rate (%)` = Conversion_Rate, `CPC ($)` = CPC,
+             `CPA ($)` = CPA, ROAS, `ROAS rank` = ROAS_Rank, Decision),
+    "Campaigns ranked by click-through rate, with the metrics that actually matter",
+    scale = TRUE)
+```
+
+```{r out.width="92%", fig.align="center"}
+fig("fig08_ctr_trap.png")
+```
+
+## The campaign that breaks the claim
+
+**`r tr$Campaign`** is the counterexample. It ranks `r tr$CTR_Rank` of `r nrow(R$sem)` on click-through rate at `r pc(tr$CTR)`, ahead of every product campaign in the account and well above the blended rate of `r pc(st$Blended_CTR)`. It also generates the most clicks of any campaign, `r format(tr$Clicks, big.mark=",")`, from the largest impression volume, `r format(tr$Impressions, big.mark=",")`. On the manager's logic it is a top-three campaign.
+
+Every metric after the click says otherwise.
+
+- **Conversion rate `r pc(tr$Conversion_Rate)`.** The worst in the account by a wide margin, against a campaign average of `r pc(mean(R$sem$Conversion_Rate))`. Roughly `r formatC(100 - tr$Conversion_Rate, format="f", digits=1)`% of the people who click do nothing.
+- **Cost per acquisition `r mn(tr$CPA, 2)`.** Against an account average of `r mn(st$Blended_CPA, 2)` and a best-in-account figure of `r mn(min(R$sem$CPA), 2)`. It costs roughly `r d(tr$CPA/min(R$sem$CPA), 1)` times more to acquire a customer here than through the best campaign.
+- **Return on ad spend `r d(tr$ROAS)`x.** Last of `r nrow(R$sem)`, against an account average of `r d(st$Blended_ROAS)`x. After media cost it contributes only `r mn(tr$Gross_Profit)` in gross profit from `r mn(tr$Cost)` of spend.
+- **Budget share versus revenue share.** It is the largest single line of spend in the account at `r mn(tr$Cost)`, `r pc(tr$Cost/st$Cost)` of the budget, and returns `r pc(tr$Revenue/st$Revenue)` of paid revenue.
+
+## Why click-through rate misled
+
+Click-through rate measures a single thing: how appealing the advertisement is relative to the query it appears against. It says nothing about whether the person clicking intended to buy.
+
+`r tr$Campaign` is an awareness campaign. Broad, seasonal, interest-led terms attract a large audience with attractive creative, and browsing intent produces clicks readily. Those clicks are cheap individually, at `r mn(tr$CPC, 2)`, which makes the campaign look efficient at the top of the funnel. But cheap clicks from low-intent audiences are still expensive customers, because it takes so many of them to produce one purchase. The campaign is optimised for the wrong outcome.
+
+The contrast within the same account makes the point. Brand Search has the highest click-through rate at `r pc(R$sem$CTR[R$sem$Campaign=="Brand Search"])` **and** the best return at `r d(R$sem$ROAS[R$sem$Campaign=="Brand Search"])`x. Mens Casualwear Search has the second lowest click-through rate at `r pc(R$sem$CTR[R$sem$Campaign=="Mens Casualwear Search"])` but ranks `r R$sem_by_ctr$ROAS_Rank[R$sem_by_ctr$Campaign=="Mens Casualwear Search"]` on return. Click-through rate and business value are simply not the same axis.
+
+## The general lesson
+
+Each metric answers one question in a chain, and a campaign can pass one link while failing the next.
+
+**Click-through rate** asks whether the advertisement earns attention. **Conversion rate** asks whether the traffic had genuine intent. **Cost per acquisition** asks whether that intent was bought at a sensible price. **Return on ad spend** asks whether the whole exercise made money.
+
+`r tr$Campaign` passes the first and fails the other three. Any single metric, read alone, will eventually reward the wrong behaviour, because a campaign can always be optimised toward one number at the expense of the others. Campaign decisions should be made on the full chain, with revenue and profit as the final arbiter.
+
+\newpage
+
+# Part 8. The additional $20,000 SEM budget
+
+## Method
+
+The additional `r mn(R$new_budget)` was allocated only to campaigns in the increase group, weighted by each campaign's current gross profit rather than by return alone. Weighting by profit rather than by return prevents the money collapsing into the two small, very high-return campaigns, which do not have the search volume to absorb it. Two constraints were applied.
+
+- **Scale cap.** No campaign may receive more than 100% of its current spend. Brand Search cannot absorb `r mn(R$new_budget)` at a `r d(R$sem$ROAS[R$sem$Campaign=="Brand Search"])`x return because there are only so many people searching for the NexStyle brand. Auction dynamics and impression share limit how far any campaign can scale before efficiency falls.
+- **Diminishing returns.** Incremental spend is assumed to perform at `r pc(R$diminishing*100, 0)` of current efficiency. Extra budget buys progressively less valuable clicks as the campaign moves further down the auction.
+
+## Recommended allocation
+
+```{r}
+tbl(R$budget_plan %>%
+      select(Campaign, ROAS, `CPA ($)` = CPA, `Conv. rate (%)` = Conversion_Rate,
+             `Current spend ($)` = Cost, `Allocation ($)` = Allocation,
+             `Share (%)` = Share_of_Budget, `New total ($)` = New_Total_Spend,
+             `Expected revenue ($)` = Expected_Revenue,
+             `Expected conversions` = Expected_Conversions),
+    "Recommended allocation of the additional \\$20,000", scale = TRUE)
+```
+
+```{r out.width="92%", fig.align="center"}
+fig("fig09_budget_allocation.png")
+```
+
+At `r pc(R$diminishing*100, 0)` incremental efficiency this allocation is expected to return `r mn(sum(R$budget_plan$Expected_Revenue))` in revenue and roughly `r round(sum(R$budget_plan$Expected_Conversions))` additional conversions, an incremental return of `r d(sum(R$budget_plan$Expected_Revenue)/sum(R$budget_plan$Allocation))`x against the current account average of `r d(st$Blended_ROAS)`x.
+
+## Justification using three metrics together
+
+**Return on ad spend** establishes which campaigns deserve funding at all. The five funded campaigns range from `r d(min(R$budget_plan$ROAS))`x to `r d(max(R$budget_plan$ROAS))`x, all above the `r d(st$Blended_ROAS)`x account average. The three excluded campaigns range from `r d(min(R$sem$ROAS))`x to `r d(max(R$sem$ROAS[R$sem$Decision=="Reduce investment"]))`x.
+
+**Cost per acquisition** confirms that the return is being earned efficiently rather than through unusually large orders. Every funded campaign has a cost per acquisition below the account average of `r mn(st$Blended_CPA, 2)`, ranging from `r mn(min(R$budget_plan$CPA), 2)` to `r mn(max(R$budget_plan$CPA), 2)`. The excluded campaigns range from `r mn(min(R$sem$CPA[R$sem$Decision=="Reduce investment"]), 2)` to `r mn(max(R$sem$CPA), 2)`.
+
+**Conversion rate** confirms that the traffic itself is high-intent, which is what makes the return durable rather than a one-quarter accident. Every funded campaign converts above `r pc(min(R$budget_plan$Conversion_Rate))`, against `r pc(R$sem$Conversion_Rate[R$sem$Campaign=="Summer Fashion Awareness"])` for the weakest excluded campaign.
+
+Taken together the three metrics answer different questions. Return says the campaign makes money. Cost per acquisition says it makes money efficiently. Conversion rate says the traffic wants to buy, so the efficiency should persist as spending grows. A campaign needs all three to justify more budget, which is why Accessories Search, profitable at `r d(R$sem$ROAS[R$sem$Campaign=="Accessories Search"])`x but below the threshold, is held rather than funded.
+
+## Money that should also be moved
+
+Separately from the new budget, the three weak campaigns are consuming spend that would work harder elsewhere.
+
+```{r}
+tbl(R$reallocation %>%
+      select(Campaign, `Cost ($)` = Cost, ROAS, `CPA ($)` = CPA,
+             `Conv. rate (%)` = Conversion_Rate,
+             `Cut (%)` = Suggested_Cut_Pct, `Cut ($)` = Suggested_Cut,
+             `Revenue foregone ($)` = Revenue_Foregone,
+             `Revenue if redeployed ($)` = Revenue_If_Redeployed,
+             `Net gain ($)` = Net_Revenue_Gain),
+    "Recommended reductions and the value of redeploying that spend", scale = TRUE)
+```
+
+Cutting `r mn(sum(R$reallocation$Suggested_Cut))` from these three campaigns would forego `r mn(sum(R$reallocation$Revenue_Foregone))` in low-return revenue. Redeployed into the funded campaigns at the same `r pc(R$diminishing*100, 0)` efficiency assumption, the same money would be expected to return `r mn(sum(R$reallocation$Revenue_If_Redeployed))`, a net gain of roughly `r mn(sum(R$reallocation$Net_Revenue_Gain))`.
+
+Two qualifications are necessary. First, awareness campaigns may create value that a last-click view of the data cannot see, so Summer Fashion Awareness should be reduced and measured rather than switched off, ideally with a geographic holdout. Second, New Collection Launch supports product launches whose value may appear later in the customer lifecycle, so its performance should be reviewed on a longer window before any permanent cut.
+
+\newpage
+
+# Part 9. Overall marketing diagnosis
+
+```{r}
+tbl(R$diagnosis %>%
+      select(Area, `Main finding` = Main_Finding,
+             `Metric evidence` = Metric_Evidence,
+             `Recommended action` = Recommended_Action),
+    "Consolidated marketing diagnosis", small = FALSE) %>%
+  { if (has_ke) kableExtra::column_spec(., 1, width = "2.2cm") %>%
+                kableExtra::column_spec(2, width = "4.2cm") %>%
+                kableExtra::column_spec(3, width = "4.4cm") %>%
+                kableExtra::column_spec(4, width = "4.4cm") else . }
+```
+
+## The three most important opportunities
+
+**1. Fix the product page to add-to-cart step.** This is the single largest leak in the business. `r ft$Customers_Lost[3]` of `r ft$Customers[2]` product viewers, `r pc(ft$Drop_Off_Rate[3])`, leave without adding an item. A five point improvement is worth `r mn(R$stage_uplift$Extra_Revenue[1])` per 500 sessions, more than the equivalent gain at any other stage. The supporting evidence is that returning customers, who already know the sizing and returns policy, add to cart on `r pc(R$ret$Cart_Rate)` of sessions against `r pc(R$new$Cart_Rate)` for new customers. The gap is a confidence gap, not a product gap. This is the highest-value fix available and it requires no additional media spending.
+
+**2. Build retention, and stop treating acquisition as the goal.** Returning visitors convert at `r pc(R$ret$Conversion_Rate)` against `r pc(R$new$Conversion_Rate)` and are worth `r d(R$ret$Revenue_per_Customer/R$new$Revenue_per_Customer, 1)` times as much per session. Moving the returning share of traffic from `r pc(R$ret$Customer_Share)` to 50% is worth about `r pc(R$mix_shift$Uplift_Percent[R$mix_shift$Returning_Share == 50])` more revenue at zero acquisition cost. Email, already the strongest channel at `r mn(em$Revenue_per_Visitor, 2)` per visitor, is the mechanism.
+
+**3. Reallocate paid search and work the ranking gap in organic.** These are two sides of one discipline: put money and effort where the return is, not where the volume is. In paid search, `r pc(sum(R$sem$Cost[R$sem$Decision=="Reduce investment"])/st$Cost)` of the budget currently sits in campaigns returning `r d(sum(R$sem$Revenue[R$sem$Decision=="Reduce investment"])/sum(R$sem$Cost[R$sem$Decision=="Reduce investment"]))`x while campaigns returning `r d(sum(R$sem$Revenue[R$sem$Decision=="Increase investment"])/sum(R$sem$Cost[R$sem$Decision=="Increase investment"]))`x are constrained. In organic, `r nrow(R$seo_opportunities)` keywords holding `r pc(sum(R$seo_opportunities$Impressions)/sum(R$seo$Impressions))` of impressions rank outside the top five, with a modelled upside of `r mn(sum(R$seo_upside$Revenue_Upside))`. The same reallocation logic applies to Social, which takes `r pc(so$Traffic_Share)` of traffic for `r pc(so$Revenue_Share)` of revenue.
+
+\newpage
+
+# Part 10. Future marketing: AI chatbots
+
+## The recommendation chain
+
+**Problem identified from data.** The product page to add-to-cart step loses `r ft$Customers_Lost[3]` of `r ft$Customers[2]` engaged browsers, a `r pc(ft$Drop_Off_Rate[3])` drop-off. The two steps after it lose a further `r ft$Customers_Lost[4]` and `r ft$Customers_Lost[5]`. New customers, who have the least knowledge of NexStyle's sizing, shipping and returns, convert at `r pc(R$new$Conversion_Rate)` against `r pc(R$ret$Conversion_Rate)` for returning customers who already have that knowledge. The pattern is consistent with unanswered questions blocking a decision that the customer is otherwise ready to make.
+
+**Chatbot action.** Deploy a proactive assistant on product, cart and checkout pages. On the product page it handles sizing and fit questions, compares two products the customer has viewed, confirms stock and delivery date, and states the returns policy in plain language. In the cart it answers shipping cost, duty and delivery timing. At checkout it resolves payment and address problems. Complex or high-value cases hand over to a human agent.
+
+**Expected customer behaviour.** Questions get answered in the moment instead of triggering an exit. Fewer product pages are abandoned, decisions happen faster, and fewer customers leave to search for information elsewhere. The largest effect should appear among new customers, where the information gap is widest.
+
+**Metric that should improve.** The primary key performance indicator is the product view to add-to-cart rate, currently `r pc(fr$ProductView_to_Cart_Rate)`. Secondary indicators are the cart to checkout rate at `r pc(fr$Cart_to_Checkout_Rate)`, the new-customer conversion rate at `r pc(R$new$Conversion_Rate)`, chatbot-assisted conversion rate, first-response time and contact deflection from the support queue. Satisfaction, currently `r d(R$new$Avg_Satisfaction)` for new customers, should also be tracked.
+
+## Measuring success
+
+Success is not chat volume. A chatbot can hold thousands of conversations and sell nothing. The measure is whether the funnel stage it targets actually moves, and whether the revenue gain exceeds the cost of building and running it.
+
+The measurement framework has three layers. **Primary:** add-to-cart rate and overall conversion rate for exposed sessions against control. **Secondary:** average order value, cart-to-checkout rate and support contact volume. **Guardrail:** satisfaction score, handover rate to human agents, and return rate, so that a lift achieved by overselling is caught rather than celebrated.
+
+## A/B test design
+
+Randomise at the visitor level, not the session level, so a returning customer receives a consistent experience. Assign 50% of product-page visitors to the chatbot and 50% to the current experience, then run the split for at least two full weeks to cover weekday and weekend behaviour.
+
+The primary metric is the add-to-cart rate among product viewers. Assuming a baseline of `r pc(fr$ProductView_to_Cart_Rate)` and a target improvement of five percentage points, detecting the difference at 95% confidence and 80% power requires approximately **`r format(R$n_per_arm, big.mark=",")` product viewers per arm**, or about `r format(R$n_per_arm*2, big.mark=",")` in total. At the current rate of `r ft$Customers[2]` product viewers per 500 sessions, that is roughly `r format(round(R$n_per_arm*2/ft$Customers[2]*500, -2), big.mark=",")` sessions.
+
+Analysis should segment by new versus returning customer and by device, since the hypothesis predicts a larger effect among new customers. The test should be evaluated once at the planned end point rather than monitored continuously, because stopping as soon as a difference appears inflates the false positive rate.
+
+\newpage
+
+# Part 11. Future marketing: AR and VR
+
+## The recommendation chain
+
+**Problem identified from data.** `r ft$Customers_Lost[3]` of `r ft$Customers[2]` product viewers, `r pc(ft$Drop_Off_Rate[3])`, leave without adding to cart. This is the largest loss in the journey. For an online retailer selling clothing, footwear, sportswear and accessories, the structural cause is that the customer cannot try the product on. The supporting evidence is the behaviour gap between customer types: returning customers, who have bought before and therefore know how NexStyle garments fit them, add to cart on `r pc(R$ret$Cart_Rate)` of sessions against `r pc(R$new$Cart_Rate)` for new customers. Experience with fit is associated with a much higher willingness to commit.
+
+**AR and VR solution.** A phased virtual try-on. Start with the categories where augmented reality is technically mature and the fit question is simplest: sunglasses, accessories and footwear, using camera-based placement and foot measurement. Extend to garment visualisation on a body model built from customer measurements, with a saved profile that persists across visits. Add a size recommendation engine trained on purchase and return history.
+
+**Expected customer behaviour.** Customers see how the item looks on them before committing, which removes the main source of hesitation on the product page. Expected consequences are a higher add-to-cart rate, larger baskets as customers add complementary items with more confidence, and fewer returns caused by fit, since fewer customers order two sizes intending to send one back.
+
+**KPI used to measure success.** Primary is the add-to-cart rate among product viewers exposed to try-on, currently `r pc(fr$ProductView_to_Cart_Rate)` overall. Supporting indicators are conversion rate, average order value, currently `r mn(R$aov_overall, 2)`, and return rate. Engagement measures such as try-on sessions and time in the experience are diagnostic only.
+
+## Why engagement alone would not prove value
+
+This is the central measurement risk with AR and VR, and it is worth stating plainly.
+
+Virtual try-on is novel and entertaining. Customers will use it because it is fun, which produces impressive engagement numbers: high try-on rates, long session durations, more pages viewed. None of that is revenue. In fact time on site can rise while conversion falls, if the experience becomes a form of entertainment that substitutes for buying.
+
+The dataset already shows why engagement is not sufficient. New customers average `r d(R$new$Avg_Pages_Viewed)` pages and `r d(R$new$Avg_Session_Minutes)` minutes per session and convert at `r pc(R$new$Conversion_Rate)`. Returning customers average `r d(R$ret$Avg_Pages_Viewed)` pages and `r d(R$ret$Avg_Session_Minutes)` minutes and convert at `r pc(R$ret$Conversion_Rate)`. Engagement rises by a factor of roughly `r d(R$ret$Avg_Pages_Viewed/R$new$Avg_Pages_Viewed, 1)` while conversion rises by a factor of `r d(R$ret$Conversion_Rate/R$new$Conversion_Rate, 1)`. Engagement and value are correlated here, but they are clearly not the same quantity, and a technology can move one without moving the other.
+
+There is a second reason engagement is insufficient. AR and VR are expensive. Three-dimensional assets have to be produced for each product, and across a catalogue of any size that cost is substantial and recurring as the range changes. The investment case has to clear a revenue hurdle, not an engagement hurdle.
+
+The correct test is therefore the same design as the chatbot: randomised exposure, primary metric add-to-cart rate, secondary metrics conversion rate and average order value, and a mandatory guardrail on return rate measured over a full returns window of 30 to 60 days. A lift in add-to-cart that is cancelled out by higher returns is not a gain. The final read should be contribution profit per exposed visitor, net of returns and net of the cost of producing the assets.
+
+\newpage
+
+# Part 12. Future marketing: advanced and quantum computing
+
+## Why the problem becomes much harder at scale
+
+The analysis in this report covered `r nrow(R$journey)` sessions, `r nrow(R$seo)` keywords and `r nrow(R$sem)` campaigns. Every decision could be made by sorting a table. At the scale described in the brief, that stops being true.
+
+```{r}
+scale_tbl <- data.frame(
+  Dimension = c("Customers", "Products", "Keywords", "Campaigns",
+                "Price points", "Promotions", "Channels", "Countries"),
+  `Today in this analysis` = c(format(nrow(R$journey), big.mark=","),
+                               "not in data", format(nrow(R$seo), big.mark=","),
+                               format(nrow(R$sem), big.mark=","),
+                               "not in data", "not in data",
+                               format(n_distinct(R$journey$Channel)), "1"),
+  `NexStyle at scale` = c("10,000,000", "100,000", "50,000", "5,000",
+                          "20", "15", "5", "8"),
+  check.names = FALSE)
+tbl(scale_tbl, "The scale of the optimisation problem", small = FALSE,
+    align = c("l", "r", "r"))
+```
+
+Three things change, and none of them is simply "more data".
+
+**The combinations multiply rather than add.** Deciding which of 100,000 products to show to which of 10 million customers, at which of 20 prices, with which of 15 promotions, in which of 5 channels, across 8 countries, produces a decision space of the order of 10 to the power of 24. No amount of sorting reaches an answer. This is a combinatorial explosion, and adding one more dimension multiplies the space rather than extending it.
+
+**The decisions are coupled, not independent.** Today each campaign could be judged on its own return. At scale, moving budget to one keyword raises the auction price for related keywords, discounting one product cannibalises demand for its substitutes, and a promotion in one country affects inventory availability in another. Optimising each element separately produces a set of individually sensible decisions that are collectively wrong. The problem has to be solved jointly.
+
+**Constraints bind.** Inventory is finite, margins have floors, budgets have ceilings, and legal or brand rules restrict what can be shown where. A constrained optimisation over a space this size is a fundamentally different computational object from a ranked table.
+
+**The environment moves.** Competitor bids, stock levels, weather and trends change hourly. A solution computed overnight can be stale by morning, so the requirement is not a single answer but continuous re-optimisation.
+
+Classical methods do not stop working. Linear and integer programming, gradient methods, genetic algorithms, reinforcement learning and modern cloud computing handle very large problems well. What they increasingly deliver is a good answer within the available time rather than the best answer, and the gap between those two widens as the problem grows.
+
+## Where quantum computing could eventually help
+
+Quantum computing is an emerging technology. It has not replaced current marketing analytics tools and will not do so in the near term. Today's devices are limited by qubit counts and by error rates, and most practical results come from hybrid approaches where a quantum processor handles one hard subproblem inside a classical workflow.
+
+The reason it is relevant to marketing is that the problems described above belong to the class quantum optimisation is aimed at. Quantum annealing and variational quantum algorithms are designed for combinatorial optimisation over very large discrete spaces with many interacting constraints, which is exactly the shape of a budget, price and assortment allocation problem. A classical solver explores such a space sequentially. A quantum approach explores many configurations simultaneously through superposition, which in principle allows a good solution to be found in far fewer steps.
+
+## Two marketing decisions where this would be useful
+
+**1. Cross-channel budget and bid allocation.** Allocating an annual media budget simultaneously across 50,000 keywords, 5,000 campaigns, 5 channels and 8 countries, subject to total budget, minimum spend commitments, inventory availability and target return, with the interaction effects between overlapping keywords accounted for. This report solved a version of this problem for `r nrow(R$sem)` campaigns and `r mn(R$new_budget)` using a weighted allocation with a scale cap. That method does not survive four more orders of magnitude, particularly once bids interact.
+
+**2. Personalised pricing, promotion and assortment.** Choosing, for each of 10 million customers, which products to feature, at which price, with which promotion, subject to margin floors, inventory constraints, fairness and legal rules, and the cannibalisation effects between substitutable products. The objective is total contribution profit rather than per-customer revenue, which makes it a joint optimisation rather than 10 million independent ones.
+
+A third candidate worth naming is inventory and demand allocation across markets, deciding how to distribute limited stock across 8 countries and multiple channels to maximise sell-through at full price.
+
+The realistic near-term path for NexStyle is not to buy a quantum computer. It is to build the data foundation and the optimisation discipline now, using classical solvers, so that the business is ready to adopt more powerful methods as they mature. The bottleneck today is not computing power. It is that the decisions in this report were being made by inspection rather than by optimisation at all.
+
+\newpage
+
+# Part 13. NexStyle 2035 final decision
+
+## Allocation of the $1,000,000 budget
+
+```{r}
+tbl(R$future_budget %>%
+      mutate(Investment = paste0("$", formatC(Investment, format="d", big.mark=","))) %>%
+      select(Technology, Investment,
+             `Problem identified from data` = Problem_Identified_From_Data,
+             `Expected benefit` = Expected_Benefit, KPI),
+    "Future technology investment plan", small = FALSE) %>%
+  { if (has_ke) kableExtra::column_spec(., 1, width = "2.7cm") %>%
+                kableExtra::column_spec(2, width = "2.2cm") %>%
+                kableExtra::column_spec(3, width = "3.4cm") %>%
+                kableExtra::column_spec(4, width = "3.4cm") %>%
+                kableExtra::column_spec(5, width = "3.1cm") else . }
+```
+
+```{r out.width="88%", fig.align="center"}
+fig("fig10_future_budget.png")
+```
+
+**Total: `r mn(sum(R$future_budget$Investment))`.**
+
+## Which technology receives the largest investment, and why
+
+The **AI chatbot receives `r mn(R$future_budget$Investment[1])`, `r pc(R$future_budget$Share[1], 0)` of the budget.** The reasoning connects directly to the funnel.
+
+**It addresses three consecutive hand-offs, not one.** AR and VR act on a single step, the move from product view to cart. The chatbot acts on that step and on the two after it, since shipping, delivery and payment questions block the cart-to-checkout and checkout-to-purchase transitions. Those three stages lose `r sum(ft$Customers_Lost[3:5])` of the `r ft$Customers[2]` customers who reach a product page. A technology that touches all three has a larger addressable problem than one that touches the largest single leak.
+
+**It covers the whole catalogue immediately.** Virtual try-on requires a three-dimensional asset for every product. Across a catalogue heading toward 100,000 items, coverage is built category by category over years, and the technology only affects revenue where coverage exists. A chatbot works from product data, policy documents and order records that NexStyle already holds, so it is live across the full range from launch.
+
+**It is the fastest and cleanest to measure.** As set out in Part 10, a chatbot A/B test needs roughly `r format(R$n_per_arm*2, big.mark=",")` product viewers and can read out in weeks. AR and VR need a returns window of 30 to 60 days before the result can be trusted, because a lift in add-to-cart that is cancelled by fit returns is not a gain. Faster measurement means faster iteration and less capital committed before the value is proven.
+
+**It directly targets the weakest customer segment.** New customers convert at `r pc(R$new$Conversion_Rate)` against `r pc(R$ret$Conversion_Rate)` for returning customers, and the difference is largely knowledge of sizing, shipping and returns. The chatbot supplies exactly that knowledge to exactly the customers who lack it, and closing part of a `r d(R$ret$Conversion_Rate/R$new$Conversion_Rate, 1)`-fold gap is the largest single prize in the data.
+
+**AR and VR receive `r mn(R$future_budget$Investment[2])`** because they attack the single largest leak, the `r ft$Customers_Lost[3]`-customer loss between product view and cart, and because fit uncertainty is the structural weakness of selling clothing online. The lower allocation reflects higher cost per unit of coverage and slower measurement, not lower potential. The money should be concentrated on footwear, sunglasses and accessories, where the technology is mature and the fit question is simplest.
+
+**Advanced and quantum analytics receive `r mn(R$future_budget$Investment[3])`**, the smallest share, because the evidence says NexStyle's constraint today is not computing power. Return on ad spend already varies from `r d(min(R$sem$ROAS))`x to `r d(max(R$sem$ROAS))`x across only `r nrow(R$sem)` campaigns, and `r mn(sum(R$seo_upside$Revenue_Upside))` of organic value sits unclaimed. Those are decision problems that a spreadsheet can already solve and the business has not solved. This allocation should fund the data infrastructure, measurement discipline and classical optimisation capability that would make advanced methods usable later, rather than the advanced methods themselves.
+
+## The logic in one line
+
+Data showed where customers are lost. Metrics quantified the size of each loss. Interpretation identified the product page as the binding constraint and information gaps as the likely cause. That became a business problem, which drove a decision to prioritise assistance over visualisation, which selected the chatbot as the primary technology, measured by the add-to-cart rate it was chosen to fix.
+
+\newpage
+
+# Limitations
+
+Six limitations should be attached to every conclusion in this report.
+
+1. **The data shows where, not why.** The funnel identifies the product page as the largest leak. It cannot establish the cause. Every explanation offered here is a hypothesis to be tested, not a finding.
+2. **No cost data for most channels.** Revenue per visitor is available for all five channels but acquisition cost is only available for paid search. Email's `r mn(em$Revenue_per_Visitor, 2)` per visitor is not directly comparable to a paid search visitor's `r mn(ps$Revenue_per_Visitor, 2)` on a profit basis, because the paid figure has a media cost attached and the email figure does not.
+3. **Last-click attribution.** Each session is credited to one channel. In reality customers touch several channels before buying, and Social in particular may be initiating journeys that Email or Direct later closes. Its `r pc(so$Revenue_Share)` revenue share is therefore a floor, not a full account of its contribution.
+4. **A single snapshot with no time dimension.** There are no dates in the customer journey data, so seasonality, trend and campaign timing cannot be separated. `r nrow(R$journey)` sessions is also a small base once it is split by channel: Direct and Email have `r dr$Visitors` and `r em$Visitors` sessions respectively, so their rates carry meaningful sampling error.
+5. **No returns, margin or lifetime value.** Revenue is not profit. Fashion return rates are high and vary sharply by category, and the dataset contains no returns, cost of goods or repeat-purchase history. Channel and campaign rankings could change materially on a contribution-margin basis.
+6. **The models are planning estimates.** The SEO upside assumes revenue per click holds as ranking improves and ignores the effort required to rank. The SEM allocation assumes `r pc(R$diminishing*100, 0)` incremental efficiency, a judgement rather than a measurement. Both should be treated as order-of-magnitude guides to prioritisation, not forecasts.
+
+# Appendix. Reproducibility
+
+All analysis was produced by `NexStyle_Marketing_Analytics.R` in the project folder, using R and the `dplyr` package. Running that script regenerates every figure, every table and the result object this report reads from, so the report cannot drift out of step with the analysis.
+
+- `NexStyle_Marketing_Analytics.R` — the full analysis, organised by activity part
+- `NexStyle_Marketing_Report.Rmd` — the source of this document
+- `figures/` — the ten figures reproduced above
+- `output/` — the result tables in CSV form
+- `nexstyle_results.rds` — the result object consumed by this report
+
+```{r}
+si <- sessionInfo()
+tbl(data.frame(Item = c("R version", "Platform", "dplyr", "ggplot2", "Analysis run"),
+               Value = c(si$R.version$version.string, si$platform,
+                         as.character(packageVersion("dplyr")),
+                         as.character(packageVersion("ggplot2")),
+                         format(R$generated, "%Y-%m-%d %H:%M"))),
+    "Session information", small = FALSE, align = c("l", "l"))
+```
