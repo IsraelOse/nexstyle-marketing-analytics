@@ -1,7 +1,7 @@
 ---
 title: "NexStyle Marketing Analytics Report"
 subtitle: "Customer Journey, Device Experience, Channels, SEO, SEM and Future Marketing Technologies"
-author: "Israel Obokohwo (NF1041893)"
+author: "Israel Obokohwo"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 output:
   pdf_document:

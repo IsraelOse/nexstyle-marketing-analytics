@@ -2,7 +2,7 @@
 # NexStyle Marketing Analytics Activity  |  Week 9
 # Customer Journey | Channels | Devices | SEO | SEM | Future Marketing Technology
 #
-# Author  : Israel Obokohwo  (NF1041893)
+# Author  : Israel Obokohwo
 # Software: R with the dplyr / ggplot2 stack
 #
 # PURPOSE
